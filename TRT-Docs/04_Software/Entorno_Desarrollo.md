@@ -29,7 +29,14 @@ Se construyen con CMake (`TRT-core/trt-core/CMakeLists.txt`); el simulador imple
 
 ## STM32
 
-Se compila y depura con **STM32CubeIDE**; TRT-core se integrará como librería, no genera el proyecto.
+Proyecto STM32CubeIDE `TRT-core/TRT-stm32/am modulation` (CMake). Si `cmake`, `ninja`, `arm-none-eabi-gcc` y `STM32_Programmer_CLI` no están en el `PATH`, el CLI usa los que trae STM32CubeIDE en `C:\ST`.
+
+```bash
+trt list-modes stm32
+trt build stm32 mode_0002_analog
+trt flash stm32
+trt board update 201      # o, directamente: elige, compila, graba y verifica el modo según el HWID
+```
 
 ## Verificación rápida de todo el flujo
 

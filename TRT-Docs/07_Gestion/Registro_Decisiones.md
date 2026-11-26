@@ -15,3 +15,9 @@
 | 9 | `upload.py` genera un proyecto aislado en `.trt-build/` | No modificar los sketches originales |
 | 10 | CLI en capas (comandos → servicios → protocolo → transporte) | Aislar la lógica de la UI y del transporte |
 | 11 | Carrier board con bit PB8/BOOT0 forzado por option bytes | PB8 es SCL con pull-up y arrancaría en DFU |
+| 12 | (2026-11) Terminología congelada: dirección de placa, Board ID, HWID, modo | Evitar confundir cómo se habla con la placa, qué placa base es, qué placa hija tiene y qué firmware corre |
+| 13 | (2026-11) "Programas" pasan a ser **modos** `mode_<ID>_<nombre>`, con ID = código HWID de D-09 | Un mismo ID significa la misma placa hija en todas las plataformas; la tabla HWID de la especificación de encadenamiento manda |
+| 14 | (2026-11) Modo Base `0000` en toda imagen como runtime de recuperación y mantenimiento | Poder descubrir, diagnosticar y actualizar siempre una placa |
+| 15 | (2026-11) Actualización dirigida por el PC: `trt board update` compara HWID y modo, compila, graba, reinicia y verifica | Validar el flujo de producción antes de tener bootloader |
+| 16 | (2026-11) Ayuda del CLI en tres niveles y comandos simulados ocultos | Que un usuario nuevo entienda el flujo en segundos |
+| 17 | (2026-11-26) Hito Versión 1.0.0 con limitaciones documentadas | Congelar una línea base validada antes de la siguiente fase |

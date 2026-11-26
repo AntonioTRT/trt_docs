@@ -4,7 +4,7 @@
 
 ## Qué es
 
-Aplicación Python (comando `trt`) que descubre y controla placas TRT desde el PC. Versión 1.0.0, validada con un Arduino Uno.
+Aplicación Python (comando `trt`) que descubre y controla placas TRT desde el PC. Versión 1.0.0: validada con un Arduino Uno (2026-09-08) y, en el hito Versión 1.0.0 (2026-11-26), con una STM32 NUCLEO-L073RZ, incluida la actualización de firmware por HWID.
 
 ## Capas
 
@@ -27,17 +27,21 @@ Dirección de dependencias: de arriba hacia abajo; las capas inferiores no conoc
 
 | Comando | Para qué |
 |---|---|
-| `trt discover` | Enumera puertos serie y sondea cuáles tienen una placa TRT |
-| `trt boards` | Lista placas conocidas |
-| `trt board info <id>` / `capabilities <id>` | Identidad y capacidades de una placa (reales) |
-| `trt listen` | Escucha pasivamente a todas las placas y muestra sus mensajes (`Board 101: HEARTBEAT`) |
-| `trt board listen <id>` | Lo mismo, solo para una placa |
-| `trt lcd`, `trt led` | Grupos de comandos de LCD y LED (usan cliente simulado por ahora) |
-| `trt protocol`, `trt help`, `trt version`, `trt update` | Utilidades |
+| `trt discover` | Enumera puertos serie, sondea las placas TRT y muestra la misma tabla que `trt boards` |
+| `trt boards` | Lista las placas: dirección, nombre, firmware, modo, HWID leído / esperado y MATCH/MISMATCH |
+| `trt board info <dirección>` | Bloque de estado (el mismo de `trt boards`) y detalles (puerto, revisión, capacidades) |
+| `trt board hwid <dirección>` / `mode <dirección>` | HWID de la placa hija / modo instalado |
+| `trt board update <dirección> [--check]` | Instala el modo que corresponde al HWID y lo verifica (`--check`: solo informa) |
+| `trt listen` / `trt board listen <dirección>` | Escucha pasiva de heartbeat y eventos (`Board 201: HEARTBEAT`) |
+| `trt list-modes stm32`, `trt build stm32 <modo>`, `trt flash stm32 [modo]` | Desarrollo: listar, compilar y grabar modos STM32 |
+| `trt`, `trt --help`, `trt help` | Ayuda en tres niveles: inicio rápido, comandos agrupados, referencia completa |
+| `trt version`, `trt update` | Versión del CLI y actualización del propio CLI (no de la placa) |
+
+Comandos simulados (`trt lcd`, `trt led`, `trt protocol` y los periféricos de `trt board`) siguen disponibles pero ocultos en la ayuda porque no hablan con hardware. Los nombres antiguos `trt list-programs` y `trt board active-program` funcionan como alias ocultos.
 
 ## Escucha pasiva y heartbeat
 
-`trt listen` no envía nada: abre los puertos serie y muestra los eventos que las placas emiten solas. Cada placa TRT-core envía un `HEARTBEAT` aproximadamente cada segundo, así que tras cargar el firmware basta con ejecutar `trt listen` y ver `Board 101: HEARTBEAT` repetido para confirmar que el firmware, el transporte y el runtime funcionan. No sustituye a `trt discover` ni a `trt board info <id>`.
+`trt listen` no envía nada: abre los puertos serie y muestra los eventos que las placas emiten solas. Cada placa TRT-core envía un `HEARTBEAT` aproximadamente cada segundo, así que tras cargar el firmware basta con ejecutar `trt listen` y ver `Board 101: HEARTBEAT` repetido para confirmar que el firmware, el transporte y el runtime funcionan. No sustituye a `trt discover` ni a `trt board info <dirección>`.
 
 ```text
 commands/listen.py → services/listen_service.py (ListenService) → transport/frame_reader.py (FrameReader) → puerto serie

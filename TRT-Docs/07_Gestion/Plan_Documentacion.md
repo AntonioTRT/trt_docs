@@ -19,4 +19,5 @@
 | Nueva placa o familia soportada | [Arquitectura del firmware](../04_Software/Arquitectura_Firmware.md), [Roadmap](../01_Proyecto/Roadmap.md) |
 | Nuevo comando de CLI | [Arquitectura del CLI](../04_Software/Arquitectura_CLI.md) |
 | Cambio de pines o conector | [HWDD](../03_Hardware/HWDD.md) |
+| Nuevo modo o código HWID | [Modos y HWID](../02_Sistema/Modos_y_HWID.md) (y el código en la especificación de encadenamiento) |
 | Decisión importante | [Registro de decisiones](Registro_Decisiones.md) |

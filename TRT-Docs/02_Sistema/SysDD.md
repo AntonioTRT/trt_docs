@@ -39,9 +39,11 @@ TRT adopta una arquitectura desacoplada donde el software de control (`TRT-CLI`)
 3. El firmware impulsado por **TRT-Core** procesa las instrucciones, interactúa directamente con los pines y registros de la placa (**TRT-HW**) y devuelve las respuestas o estados al sistema host.
 
 ### 3.3 Mecanismo de Heartbeat (Latido)
-Para garantizar la estabilidad y el monitoreo de la conexión, el sistema implementa un protocolo de **heartbeat**:
-* Ambas partes (host y dispositivo) intercambian paquetes periódicos de sincronización.
-* Si el *heartbeat* se interrumpe o deja de responder dentro del umbral de tiempo establecido, **TRT-Core** o la interfaz activan protocolos de seguridad o reconexión automática para evitar estados indefinidos en el hardware.
+Cada placa con **TRT-Core** emite un evento **heartbeat** (`0x9001`) aproximadamente una vez por segundo:
+* Es **unidireccional** (placa → host): el host no envía heartbeats ni hay intercambio de sincronización.
+* Confirma que el firmware y el bucle de TRT-Core funcionan y que el enlace placa → PC está bien; se observa con `trt listen`.
+* No dispara acciones de seguridad ni reconexión automáticas, y no prueba que la placa reciba comandos.
+Detalle en [Protocolo TRT](Protocolo_TRT.md).
 
 ---
 
@@ -57,10 +59,11 @@ TRT está diseñado con portabilidad en mente, ofreciendo soporte nativo o adapt
 ## 5. Estado Actual y Visión Futura
 
 ### 5.1 Estado Actual del Proyecto
-* **Funcionalidades implementadas:** 
-  * Estructuración inicial de comandos en `TRT-CLI`.
-  * Desarrollo de las bases lógicas de control en `TRT-Core`.
-  * Diseño preliminar de esquemáticos y distribución física en `TRT-HW` (Carrier y Daughter Boards).
+**Hito Versión 1.0.0 (2026-11-26)**, validado en una STM32 NUCLEO-L073RZ:
+  * `TRT-CLI`: descubrimiento, consultas, `trt board update` (HWID → modo, compilación, grabación, verificación), vista MATCH/MISMATCH común y sistema de ayuda en tres niveles.
+  * `TRT-Core`: runtime, heartbeat, consulta HWID, arquitectura de modos (`mode_<ID>_<nombre>`) con Modo Base.
+  * `TRT-HW`: esquemáticos de la placa base y de las primeras placas hijas.
+* Arduino y ESP32 aún no tienen la arquitectura de modos. Ver [Modos y HWID](Modos_y_HWID.md).
 
 ### 5.2 Funcionalidades Planificadas y Visión Futura
 * Optimización de los protocolos de transporte de datos y reducción de latencia en el *heartbeat*.

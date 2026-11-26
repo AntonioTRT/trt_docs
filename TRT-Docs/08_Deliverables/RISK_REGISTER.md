@@ -1,8 +1,8 @@
 # Risk Register
 
 Document ID: TRT-RSK-001
-Version: 0.1
-Date: 2026-10-30
+Version: 1.0
+Date: 2026-11-26
 Status: Living document. Review at every milestone.
 Owner: TBD
 
@@ -27,6 +27,7 @@ ROADMAP.md, TEST_PLAN.md, TRT_CHAINING_SPEC_v0.1.md, CHANGE_DESIGN_REVISION.md.
 ## Revision History
 
 Revision 0.1, 2026-10-30, TRT project: initial register from the reviews to date.
+Revision 1.0, 2026-11-26, TRT project: Version 1.0.0 milestone review. Status updates from the STM32 hardware validation; new risks RSK-022 to RSK-026.
 
 ## Approval
 
@@ -40,11 +41,11 @@ Give an ID in the form RSK-NNN, a description, the area, likelihood, impact, sco
 
 ### Register
 
-RSK-001. Firmware changes were never compiled or run, so build errors may be hidden. Area: firmware. Likelihood 4, impact 4, score 16. Mitigation: install toolchains, compile all platforms and run the simulator tests (milestones M1 and M2). Owner TBD. Open.
+RSK-001. Firmware changes were never compiled or run, so build errors may be hidden. Area: firmware. Likelihood 4, impact 4, score 16. Mitigation: install toolchains, compile all platforms and run the simulator tests (milestones M1 and M2). Owner TBD. Mitigating (2026-11-26: STM32 compiled and validated, three defects found and fixed; Arduino, ESP32 and the simulator still not compiled).
 
-RSK-002. No toolchain on the development machine blocks build, flash and validation. Area: environment. Likelihood 5, impact 4, score 20. Mitigation: install CMake, arm-none-eabi-gcc, ninja and STM32CubeProgrammer, or use another machine. Owner TBD. Open.
+RSK-002. No toolchain on the development machine blocks build, flash and validation. Area: environment. Likelihood 5, impact 4, score 20. Mitigation: install CMake, arm-none-eabi-gcc, ninja and STM32CubeProgrammer, or use another machine. Owner TBD. Closed (resolved 2026-11-26: STM32CubeIDE 2.2.0 bundled tools are used; TRT-CLI finds them under C:\ST when not on PATH).
 
-RSK-003. Heartbeat has never been observed on hardware. Area: firmware. Likelihood 3, impact 3, score 9. Mitigation: rebuild, flash and run trt listen. Owner TBD. Open.
+RSK-003. Heartbeat has never been observed on hardware. Area: firmware. Likelihood 3, impact 3, score 9. Mitigation: rebuild, flash and run trt listen. Owner TBD. Closed (2026-11-26: heartbeat observed on STM32 at board address 201; Arduino and ESP32 remain under RSK-025).
 
 RSK-004. Uno memory may be exceeded after the handler table grew to 12 entries. Area: firmware. Likelihood 3, impact 3, score 9. Mitigation: re-measure after the build. Owner TBD. Open.
 
@@ -74,7 +75,7 @@ RSK-016. Two masters are connected. Area: firmware. Likelihood 2, impact 3, scor
 
 RSK-017. The corporate network blocks PlatformIO downloads. Area: environment. Likelihood 4, impact 2, score 8. Mitigation: truststore in upload.py, and an offline mirror (TBD). Owner TBD. Mitigating.
 
-RSK-018. Five failing tests in TRT-cli are not understood. Area: host. Likelihood 3, impact 2, score 6. Mitigation: investigate whether the tests or the code are wrong. Owner TBD. Open.
+RSK-018. Five failing tests in TRT-cli are not understood. Area: host. Likelihood 3, impact 2, score 6. Mitigation: investigate whether the tests or the code are wrong. Owner TBD. Accepted (2026-11-26: cause understood; the five tests in tests/test_cli.py need a real Arduino at address 101).
 
 RSK-019. Older documents (future-protocol and a version 1 frame) conflict with version 0.1. Area: documentation. Likelihood 3, impact 2, score 6. Mitigation: mark them design-only and treat the wire-format document as current. Owner TBD. Open.
 
@@ -82,9 +83,20 @@ RSK-020. There is no regulatory or EMC plan. Area: compliance. Likelihood 3, imp
 
 RSK-021. Knowledge sits with few people and there is no continuous integration. Area: project. Likelihood 3, impact 3, score 9. Mitigation: add continuous integration for pytest and the C++ tests. Owner TBD. Open.
 
+RSK-022. hwid_read() is unbounded: it waits for three identical samples with no limit, so a bouncing or floating ID line (for example during hot-plug or with a poor contact) could hang the boot before TRT-Core starts, leaving the board silent. Area: firmware. Likelihood 2, impact 4, score 8. Mitigation: bound the number of attempts and fall back to a defined value (fault code or Base Mode) after the limit; next development phase item 1. Owner TBD. Open.
+
+RSK-023. A wrong Mode runs on MISMATCH: today a board whose installed Mode does not match the HWID still runs that Mode and may drive outputs (for example the DAC pulse train or LD2) into a daughter board of another family. Area: firmware and hardware. Likelihood 3, impact 4, score 12. Mitigation: implement the designed Base Mode fallback (do not run the Mode on mismatch); meanwhile run `trt board update <address> --check` before attaching a daughter board. Owner TBD. Open.
+
+RSK-024. CRC16 is absent at the Version 1.0.0 milestone: frames are sent with 0x0000 and not validated, while `trt board update` takes build and flash decisions from the HWID and ACTIVE_MODE replies. A corrupted reply could cause an unnecessary or wrong update. Related to RSK-005. Area: protocol and host. Likelihood 2, impact 4, score 8. Mitigation: implement CRC-16/CCITT-FALSE before a formal release; the post-flash MATCH verification limits the impact. Owner TBD. Open.
+
+RSK-025. Arduino and ESP32 runtimes drift from TRT-Core: renamed in code but not compiled since the HWID, ACTIVE_MODE and BUILD_ID changes, with no Mode layout and no HWID. Area: firmware. Likelihood 4, impact 3, score 12. Mitigation: Arduino and ESP32 Mode architecture and rebuild (milestone M2). Owner TBD. Open.
+
+RSK-026. Firmware version and BUILD_ID are fixed (0.1.0 and 000001) in every image, so two different builds cannot be told apart on the board. Area: firmware and configuration management. Likelihood 4, impact 2, score 8. Mitigation: stamp version and BUILD_ID per build before a formal release. Owner TBD. Open.
+
 ### Review log
 
 2026-10-30: initial register created by the TRT project.
+2026-11-26: Version 1.0.0 milestone review after the STM32 hardware validation on the NUCLEO-L073RZ. RSK-002 resolved and Closed; RSK-003 Closed; RSK-001 Mitigating; RSK-018 Accepted. Added RSK-022 (unbounded HWID read), RSK-023 (wrong Mode on mismatch), RSK-024 (CRC absent at the milestone), RSK-025 (Arduino and ESP32 drift) and RSK-026 (no per-build versioning). The USART2 overrun lock-up found during validation was fixed and verified, so it is recorded as a change (CHANGE_DESIGN_REVISION.md) and not as an open risk.
 
 ## Future Placeholders
 

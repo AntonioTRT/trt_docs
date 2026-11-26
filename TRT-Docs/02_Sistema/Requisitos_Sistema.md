@@ -18,6 +18,8 @@
 - El sistema deberá mostrar la versión del firmware.
 - El sistema deberá proporcionar información sobre el estado de la placa.
 - El sistema deberá informar las capacidades disponibles de cada placa.
+- El sistema deberá identificar la placa hija conectada (HWID) y comprobar si el modo de firmware instalado le corresponde (MATCH/MISMATCH).
+- El sistema deberá poder instalar el modo correcto y verificarlo (`trt board update`).
 
 ## Comunicación
 

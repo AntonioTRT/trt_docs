@@ -12,7 +12,7 @@ SYNC | VERSION | FLAGS | BOARD_ID | SEQ_ID | COMMAND | LENGTH | PAYLOAD | CRC16
 ```
 
 - `SYNC` = `0xAA55`, `VERSION` = `0x01`. Tamaño mínimo: 14 bytes.
-- `BOARD_ID` identifica la placa (ej. `101`); `SEQ_ID` relaciona petición y respuesta.
+- `BOARD_ID` lleva la **dirección de placa** (ej. `101`, `201`); no es un identificador de hardware (ver [Glosario](Glosario.md)). `SEQ_ID` relaciona petición y respuesta.
 - `CRC16`: el campo existe, pero hoy se emite como `0x0000` y no se valida.
 
 ## Comandos (PC → placa)
@@ -26,8 +26,12 @@ SYNC | VERSION | FLAGS | BOARD_ID | SEQ_ID | COMMAND | LENGTH | PAYLOAD | CRC16
 | 0x0005 | STATUS | Estado actual |
 | 0x0006 | CAPABILITIES | Qué soporta la placa |
 | 0x0007 | BUILD_ID | Número de build (extensión) |
+| 0x0008 | UPTIME | Milisegundos desde el arranque (extensión) |
+| 0x0009 | RUNTIME | Estado del runtime: `0x01` RUNNING (extensión) |
+| 0x000A | ACTIVE_MODE | Modo instalado, `mode_<ID>_<nombre>` (antes ACTIVE_PROGRAM; extensión) |
+| 0x000B | HWID | HWID de la placa hija, 2 bytes (extensión, opcional por plataforma) |
 
-Una placa es "compatible TRT V0.1" si implementa los comandos 0x0001–0x0006.
+Una placa es "compatible TRT V0.1" si implementa los comandos 0x0001–0x0006. Las extensiones devuelven `NACK` con `UNSUPPORTED_COMMAND` en firmware que no las tiene. Uso de HWID y ACTIVE_MODE: [Modos y HWID](Modos_y_HWID.md).
 
 ## Heartbeat (evento)
 
@@ -47,7 +51,7 @@ Toda implementación de TRT-core emite periódicamente un **heartbeat**: una tra
 - **Independiente del transporte:** la misma trama sirve por serie, USB, CAN o TCP.
 - **En el PC:** se ve con `trt listen` o `trt board listen <id>`. Las peticiones normales ignoran las tramas de evento mientras esperan su respuesta.
 
-Los eventos usan su propio rango de IDs (`0x9000` en adelante), separado de comandos (`0x0001`–`0x0007`) y respuestas (`0x8001`–`0x8003`).
+Los eventos usan su propio rango de IDs (`0x9000` en adelante), separado de comandos (`0x0001`–`0x000B`) y respuestas (`0x8001`–`0x8003`).
 
 ## Respuestas y errores
 

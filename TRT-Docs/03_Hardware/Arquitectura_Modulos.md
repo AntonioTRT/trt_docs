@@ -18,7 +18,7 @@
 
 ## Correspondencia con el firmware
 
-Cada placa hija se refleja en TRT-core como un *módulo de firmware* (`IModule`) con tipo, revisión, nombre y capacidades. Familias previstas: relé, LCD, NeoPixel/LED, DAC, E/S analógica, E/S digital (carpetas `TRT-core/trt-core/modules/`, vacías por ahora).
+Cada placa hija tiene un código HWID de familia y, en el firmware, un **modo** que la maneja (`0010` → `mode_0002_analog`); ver [Modos y HWID](../02_Sistema/Modos_y_HWID.md). Además, cada placa hija se reflejará en TRT-core como un *módulo de firmware* (`IModule`) con tipo, revisión, nombre y capacidades. Familias previstas: relé, LCD, NeoPixel/LED, DAC, E/S analógica, E/S digital (carpetas `TRT-core/trt-core/modules/`, vacías por ahora).
 
 ## Pendiente
 

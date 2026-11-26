@@ -24,6 +24,8 @@
 
 **Evento (placa → PC):** un servicio del firmware (encoder, botón…) genera un evento → se encola y se envía al host sin que este lo pida. *Hoy el único evento implementado es el **heartbeat** (una trama por segundo que confirma que la placa está viva; no sustituye al descubrimiento). Los eventos de encoder, botón, etc. siguen previstos. Ver `Protocolo_TRT.md`.*
 
+**Placa hija → modo:** al arrancar, el firmware lee el HWID de la placa hija y lo informa junto con el modo instalado. El CLI compara ambos (`0010 / 0010 MATCH`) y, si no coinciden, `trt board update` instala el modo correcto. Ver [Modos y HWID](Modos_y_HWID.md).
+
 ## Principios que atraviesan todo el sistema
 
 1. **Autonomía de la placa**: el firmware sigue funcionando sin host y nunca se bloquea esperando mensajes.
@@ -37,6 +39,6 @@
 |---|---|---|
 | TRT-cli | Experiencia de usuario, descubrimiento, formateo de salida, codificar/decodificar tramas del lado PC | Lógica específica de una placa |
 | TRT-core | Parser/encoder, despacho de comandos, capacidades, módulos, estado y servicios | Drivers concretos de una placa (los aporta cada familia en `boards/`) |
-| TRT_HW | Diseño eléctrico, PCB, conectores, identificación de módulos | Protocolo y lógica de firmware |
+| TRT_HW | Diseño eléctrico, PCB, conectores, identificación de placas hijas (HWID) | Protocolo y lógica de firmware |
 
 Detalle en [SysDD](SysDD.md), [Arquitectura del firmware](../04_Software/Arquitectura_Firmware.md) y [Arquitectura del CLI](../04_Software/Arquitectura_CLI.md).

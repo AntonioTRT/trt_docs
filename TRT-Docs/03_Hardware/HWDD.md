@@ -15,7 +15,7 @@ Plataforma de hardware abierta con arquitectura **placa base + placas hijas**, p
 | Reloj | Cristal HSE 8 MHz |
 | Depuración | SWD por Tag-Connect (SWDIO, SWCLK, SWO, NRST) |
 | Buses hacia placas hijas | I2C1 (pull-ups conmutables por PC15), SPI1, GPIO/ADC/DAC |
-| Identificación | 4 bits HWID (PC0–PC3), ver [HW_ID](HW_ID.md) |
+| Identificación | 4 bits HWID (PC0–PC3, pull-downs de 10 kΩ), ver [HW_ID](HW_ID.md). Board ID (identificación de la propia placa base) aún no existe |
 | Extras | Driver PWM low-side para motor (MOSFET AO3400A), LED de alimentación y LED de usuario |
 
 ## Conector B2B (J2, 2x8)

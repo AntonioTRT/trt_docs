@@ -1,9 +1,9 @@
 # Hardware Design Description
 
 Document ID: TRT-HWD-001
-Version: 0.1
-Date: 2026-10-30
-Status: Draft
+Version: 1.0
+Date: 2026-11-26
+Status: Baseline (Version 1.0.0 milestone)
 Owner: TBD
 
 ## Purpose
@@ -16,7 +16,9 @@ The carrier board and the daughter-board platform. Enclosure and the magnetic co
 
 ## Definitions
 
-Carrier, daughter board, HWID: as in REQUIREMENTS.md.
+Carrier, daughter board, HWID, Board ID, board address, Mode: as in REQUIREMENTS.md (frozen terminology).
+HWID: the 4-bit daughter-board family code read from four ID lines at boot; it determines which Mode must be installed. Board ID: the future carrier board identifier (expected as an ADC-based resistor divider); not implemented. Board ID is not HWID. The board address is a communication address only, not a hardware identifier.
+Development carrier: the NUCLEO-L073RZ used in place of the TRT carrier until the carrier is built.
 ERC: electrical rules check in the schematic editor.
 DNP: do not populate.
 Status markings: Implemented, Validated, Not Validated, Planned, TBD.
@@ -29,6 +31,7 @@ TRT_CHAINING_SPEC_v0.1.md, ARCHITECTURE.md, REQUIREMENTS.md.
 ## Revision History
 
 Revision 0.1, 2026-10-30, TRT project: baseline from schematics and README.
+Revision 1.0, 2026-11-26, TRT project: Version 1.0.0 milestone. Development carrier (NUCLEO-L073RZ, HWID on D3 to D6), Mode table mapped 1:1 onto the D-09 family codes, Board ID distinguished from HWID.
 
 ## Approval
 
@@ -44,6 +47,17 @@ Carrier fabrication and bring-up: Planned.
 Daughter-board KiCad project, seven sheets including the root: Implemented; the schematic editor ERC reported zero violations; electrically unreviewed, so Not Validated.
 Daughter-board PCB: outline and mounting holes only.
 Magnetic connector: Planned.
+Development carrier (NUCLEO-L073RZ) HWID read: Validated on 2026-11-26.
+Board ID on the carrier: Planned.
+
+### Development carrier (NUCLEO-L073RZ)
+
+Until the TRT carrier is fabricated, the NUCLEO-L073RZ acts as the development carrier. It runs the STM32 CubeIDE firmware at board address 201 and is connected over USB (ST-LINK V2J48M35, virtual COM port, COM9 on the test PC). Programming is over SWD through the on-board ST-LINK.
+HWID lines: D3 = PB3 (bit 0), D4 = PB5 (bit 1), D5 = PB4 (bit 2), D6 = PB10 (bit 3), with the internal pull-downs enabled. A line wired to VCC reads 1.
+Daughter wiring used for validation: D4 to VCC, D3, D5 and D6 to GND, giving HWID 0010 (2, analog family).
+User LED LD2 on PA5; DAC1 output on PA4.
+Status: Validated on 2026-11-26. The HWID read by the firmware was checked against the raw GPIOB registers over SWD.
+On the future TRT carrier the HWID lines are PC0 to PC3 on the board-to-board connector with 10 kOhm pull-downs (see below).
 
 ### Carrier board
 
@@ -76,7 +90,9 @@ The carrier PCB holds both a 2 by 8 socket on the left edge and a 2 by 8 header 
 
 ### HWID on the carrier
 
-Four lines with 10 kilohm pull-downs (R2 to R5). A separate HWID_A node is a 10 kilohm and 10 kilohm divider from 3.3 V (R6, R7). TBD: its purpose.
+Four lines (PC0 to PC3) with 10 kilohm pull-downs (R2 to R5). An absent module reads 0000, which selects the Base Mode. A separate HWID_A node is a 10 kilohm and 10 kilohm divider from 3.3 V (R6, R7). TBD: its purpose.
+Board ID (future carrier identifier, expected as ADC-based resistor-divider identification) is distinct from HWID and not implemented. Planned.
+Firmware reading: three identical samples are required. The read is currently unbounded; a bouncing line could hang the boot (see RISK_REGISTER.md).
 
 ### Daughter-board platform
 
@@ -96,7 +112,7 @@ Known mismatches to resolve:
 Size: 4 by 4 MX keys and eight potentiometers do not fit 50 by 50 mm. A 100 by 100 mm panel tile on a 50 mm grid is recommended.
 Holes: the carrier holes are not symmetric; the daughter board uses ideal positions.
 Connector: needs the 20-position pinout of the chaining specification.
-HWID codes: the draft codes are superseded by the chaining specification.
+HWID codes: the draft codes are superseded by the chaining specification (decision D-09), which is also the source of the Mode IDs.
 
 ### Interfaces
 
@@ -110,13 +126,21 @@ Analog supply from 3.3 V through a ferrite: budget TBD.
 
 ### Module catalogue
 
-Potentiometers, HWID 0x2: two ADS1115 converters. Implemented as a schematic.
-Keypad 4 by 4, HWID 0x3: MCP23017. Implemented as a schematic.
-Encoders, HWID 0x4: TBD. Planned.
-Sliders, HWID 0x2: analog front end TBD. Planned.
-OLED over I2C, HWID 0x5: TBD. Planned.
-TFT over SPI, HWID 0x6: TBD, probably a module with its own microcontroller. Planned.
-LED ring, HWID 0x7: I2C LED driver or microcontroller, with a 5 V level shifter. Planned.
+The Mode table maps 1:1 onto the D-09 family codes of TRT_CHAINING_SPEC_v0.1: the Mode ID equals the HWID code, and the firmware Mode for a module family is mode_<HWID as 4 decimal digits>_<name>.
+No daughter board, HWID 0000: mode_0000_base (Base Mode).
+Self-describing module, HWID 0001: no Mode; the descriptor is read. Planned.
+Potentiometers, HWID 0x2 (0010): two ADS1115 converters. Implemented as a schematic. Mode mode_0002_analog.
+Keypad 4 by 4, HWID 0x3 (0011): MCP23017. Implemented as a schematic. Mode mode_0003_keypad (placeholder).
+Encoders, HWID 0x4 (0100): TBD. Planned. Mode mode_0004_encoder (placeholder).
+Sliders, HWID 0x2: analog front end TBD. Planned. Mode mode_0002_analog.
+OLED over I2C, HWID 0x5 (0101): TBD. Planned. Mode mode_0005_display_i2c (placeholder).
+TFT over SPI, HWID 0x6 (0110): TBD, probably a module with its own microcontroller. Planned. Mode mode_0006_display_spi (placeholder).
+LED ring, HWID 0x7 (0111): I2C LED driver or microcontroller, with a 5 V level shifter. Planned. Mode mode_0007_led (placeholder, addressable LED).
+HWID 0x8 to 0xB (8 to 11): reserved.
+HWID 0xC (1100, 12): mode_0012_blink, blink and test, experimental range, never in production.
+HWID 0xD (13): experimental.
+HWID 0xE (14): factory test fixture.
+HWID 0xF (15): fault or invalid.
 
 ### Manufacturing and test
 
@@ -124,7 +148,8 @@ Fabrication at JLCPCB with four layers: Planned.
 Assembly: surface-mount on one side, through-hole controls by hand: Planned.
 Bill of materials: TBD.
 Test points on the daughter board: 3.3 V, 5 V, analog supply and GND. Implemented in the schematic.
-Test fixture: HWID code 0xE is reserved. Planned.
+Test fixture: HWID code 0xE (14) is reserved. Planned.
+Development carrier bench test: HWID wiring on D3 to D6, LD2 and DAC1 sampled over SWD. Validated on 2026-11-26.
 
 ### Carrier layout checklist
 
