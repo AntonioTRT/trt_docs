@@ -6,7 +6,7 @@
 
 | Término | Qué identifica | Ejemplo | Dónde se ve |
 |---|---|---|---|
-| **Dirección de placa** (*Board Address*) | Cómo habla TRT con una placa: la dirección en cada trama (campo `BOARD_ID`) y en cada comando. **No** identifica hardware. | `101`, `201`, `301` | `trt board info 201`; columna `Addr` de `trt boards` |
+| **Dirección de placa** (*Board Address*) | Cómo habla TRT con una placa: la dirección en cada trama (campo `BOARD_ID`) y en cada comando. `x01` = placa autónoma (USB); `x02`–`x09` = placa encadenada tras el maestro `x01`. **No** identifica hardware. | `101`, `201`, `301`; `202` | `trt board info 201`; columna `Addr` de `trt boards` |
 | **Board ID** | La **placa base** (*carrier*), para elegir su perfil. **No implementado**; previsto: identificación por divisor resistivo leído por ADC. **No** es el HWID. | NUCLEO-L073RZ, TRT Carrier RevA | Hoy: nombre, tipo y revisión en `trt board info` |
 | **HWID** | La **placa hija** conectada: código de familia de 4 bits leído al arrancar y revisado mientras funciona (cada 100 ms). Decide qué modo debe estar instalado. | `0010` (= 2) | `trt board hwid 201` |
 | **Modo** (*Mode*) | Lo que hace el firmware con esa placa hija: `mode_<ID>_<nombre>`; el ID del modo es el código HWID. Sustituye a "programa"/"aplicación". | `mode_0002_analog` | `trt board mode 201` |
@@ -47,11 +47,11 @@ No es un modo normal: es el runtime TRT de recuperación y mantenimiento, base o
 `trt boards`, `trt discover`, `trt board info` y `trt board update` muestran lo mismo: **HWID leído del hardware / HWID que espera el modo instalado** y el estado.
 
 ```text
-Addr  Name           Firmware       Mode              HWID         Status
-201   am-modulation  0.1.0 #000001  mode_0002_analog  0010 / 0010  MATCH
+Addr  Transport  Name           Firmware       Mode              HWID         Status
+201   COM9       am-modulation  0.1.0 #000001  mode_0002_analog  0010 / 0010  MATCH
 
-Addr  Name           Firmware       Mode            HWID         Status
-201   am-modulation  0.1.0 #000001  mode_0000_base  0010 / 0000  MISMATCH
+Addr  Transport  Name           Firmware       Mode            HWID         Status
+201   COM9       am-modulation  0.1.0 #000001  mode_0000_base  0010 / 0000  MISMATCH
   Board 201: update required. Run trt board update 201
 ```
 
