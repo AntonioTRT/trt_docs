@@ -8,7 +8,7 @@
 |---|---|---|---|
 | **Dirección de placa** (*Board Address*) | Cómo habla TRT con una placa: la dirección en cada trama (campo `BOARD_ID`) y en cada comando. **No** identifica hardware. | `101`, `201`, `301` | `trt board info 201`; columna `Addr` de `trt boards` |
 | **Board ID** | La **placa base** (*carrier*), para elegir su perfil. **No implementado**; previsto: identificación por divisor resistivo leído por ADC. **No** es el HWID. | NUCLEO-L073RZ, TRT Carrier RevA | Hoy: nombre, tipo y revisión en `trt board info` |
-| **HWID** | La **placa hija** conectada: código de familia de 4 bits leído al arrancar. Decide qué modo debe estar instalado. | `0010` (= 2) | `trt board hwid 201` |
+| **HWID** | La **placa hija** conectada: código de familia de 4 bits leído al arrancar y revisado mientras funciona (cada 100 ms). Decide qué modo debe estar instalado. | `0010` (= 2) | `trt board hwid 201` |
 | **Modo** (*Mode*) | Lo que hace el firmware con esa placa hija: `mode_<ID>_<nombre>`; el ID del modo es el código HWID. Sustituye a "programa"/"aplicación". | `mode_0002_analog` | `trt board mode 201` |
 | **Modo Base** (*Base Mode*) | Modo `0000`: runtime de recuperación y mantenimiento, presente en **toda** imagen de firmware. | `mode_0000_base` | |
 
@@ -63,7 +63,7 @@ Otros estados: `NO HWID` (firmware sin lectura de HWID: hacer el arranque inicia
 
 ```text
 Solo placa base           → HWID 0000 → mode_0000_base          → 0000 / 0000 MATCH
-Se conecta la placa hija  → HWID cambia (p. ej. 0010) tras reset → 0010 / 0000 MISMATCH
+Se conecta la placa hija  → HWID cambia (p. ej. 0010), sin reset → 0010 / 0000 MISMATCH
 trt board update <dir.>   → compila, graba (SWD), reinicia, verifica
 Modo correcto instalado   →                                        0010 / 0010 MATCH
 ```
