@@ -24,7 +24,7 @@
 | **Heartbeat** | Evento (`0x9001`) que cada placa emite ~1 vez por segundo para indicar que está viva. No sustituye al descubrimiento. |
 | **Comando** | Petición host → placa. |
 | **BoardContext** | Objeto del firmware que reúne info de placa, capacidades, módulos, transporte e interfaces. |
-| **Dirección de placa** (*Board Address*) | Dirección TRT de la placa en cada trama (campo `BOARD_ID`) y en cada comando: `101`, `201`, `301`. Se usa en `trt board info 201`. **No** es un identificador de hardware. |
+| **Dirección de placa** (*Board Address*) | Dirección TRT de la placa en cada trama (campo `BOARD_ID`) y en cada comando: `101`, `201`, `301` para placas autónomas (USB); `x02`–`x09` para placas encadenadas tras el maestro `x01` (`202` = puerto 1 de `201`). Modelo congelado: `TRT-core/docs/addressing.md`. Se usa en `trt board info 201`. **No** es un identificador de hardware. |
 | **Board ID** | Identificador futuro de la **placa base**, para elegir su perfil. No implementado; previsto: divisor resistivo leído por ADC. **No** es el HWID. |
 | **HWID** | Código de familia de 4 bits en las líneas HWID con el que la placa base identifica qué placa hija está conectada. Decide qué modo debe estar instalado. Tabla: [Modos y HWID](Modos_y_HWID.md). |
 | **Modo** (*mode*) | Comportamiento del firmware para una familia de placa hija, `mode_<ID>_<nombre>`; el ID es el código HWID y es común a todas las plataformas. Sustituye a "programa"/"aplicación". |
