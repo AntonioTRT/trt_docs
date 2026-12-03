@@ -22,6 +22,8 @@
 | **Servicio** | Tarea periódica del firmware (encoder, botón, LED ring, comunicación…). |
 | **Evento** | Mensaje placa → host sobre algo ocurrido (ej. giro de encoder). Va en una trama con `FLAGS = 0x02`. |
 | **Heartbeat** | Evento (`0x9001`) que cada placa emite ~1 vez por segundo para indicar que está viva. No sustituye al descubrimiento. |
+| **Beat** | Lo que `trt listen` muestra para una placa encadenada por I2C (ej. `202`, Transport `I2C 0x10`): su maestro la consulta cada segundo por I2C y, cada vez que responde, envía al PC un heartbeat en su nombre. Indica que el enlace I2C funciona, no que la placa lo haya enviado ella misma. |
+| **CHAIN_LINK** | Evento de diagnóstico (`0x9004`, STM32) por cada trama que pasa por el enlace I2C de encadenamiento; lo muestra `trt listen-verbose`. |
 | **Comando** | Petición host → placa. |
 | **BoardContext** | Objeto del firmware que reúne info de placa, capacidades, módulos, transporte e interfaces. |
 | **Dirección de placa** (*Board Address*) | Dirección TRT de la placa en cada trama (campo `BOARD_ID`) y en cada comando: `101`, `201`, `301` para placas autónomas (USB); `x02`–`x09` para placas encadenadas tras el maestro `x01` (`202` = puerto 1 de `201`). Modelo congelado: `TRT-core/docs/addressing.md`. Se usa en `trt board info 201`. **No** es un identificador de hardware. |
