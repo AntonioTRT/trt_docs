@@ -29,7 +29,7 @@ Se construyen con CMake (`TRT-core/trt-core/CMakeLists.txt`); el simulador imple
 
 ## STM32
 
-Proyecto STM32CubeIDE `TRT-core/TRT-stm32/am modulation` (CMake). Si `cmake`, `ninja`, `arm-none-eabi-gcc` y `STM32_Programmer_CLI` no están en el `PATH`, el CLI usa los que trae STM32CubeIDE en `C:\ST`.
+Proyecto STM32CubeIDE `TRT-core/TRT-stm32/am modulation` (CMake). `trt flash stm32` requiere STM32CubeProgrammer (`STM32_Programmer_CLI`), Arm GNU Toolchain (`arm-none-eabi-gcc`) y CMake (`cmake`) en el `PATH`; si faltan, el CLI usa los que trae STM32CubeIDE en `C:\ST`. Flujo validado: compilar, grabar, verificar, reiniciar, esperar el arranque y verificar modo/HWID.
 
 ```bash
 trt list-modes stm32
