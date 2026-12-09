@@ -4,7 +4,7 @@
 
 ## Qué es
 
-Aplicación Python (comando `trt`) que descubre y controla placas TRT desde el PC. Versión 1.0.0: validada con un Arduino Uno (2026-09-08) y, en el hito Versión 1.0.0 (2026-11-26), con una STM32 NUCLEO-L073RZ, incluida la actualización de firmware por HWID. Después: `--board nucleo-l476rg` para compilar/grabar la NUCLEO-L476RG, placas encadenadas por I2C y comandos de desarrollo ocultos (`trt --dev`, p. ej. `trt board hwid-pins`).
+Aplicación Python (comando `trt`) que descubre y controla placas TRT desde el PC. Versión 1.0.0: validada con un Arduino Uno (2026-09-08) y, en el hito Versión 1.0.0 (2026-11-26), con una STM32 NUCLEO-L073RZ, incluida la actualización de firmware por HWID. Después: `--board nucleo-l476rg` para compilar/grabar la NUCLEO-L476RG, placas encadenadas por I2C.
 
 ## Capas
 

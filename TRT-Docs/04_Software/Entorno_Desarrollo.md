@@ -47,4 +47,4 @@ Cargar un sketch en un Arduino → `trt listen` (debe verse `Board <BOARD_ID>: H
 
 ## Comandos de desarrollo
 
-`trt --dev` (debe ser el primer argumento) lista comandos ocultos de desarrollo; p. ej. `trt board hwid-pins [--platform stm32|arduino|esp32]` muestra los pines HWID de un perfil de placa. Arduino: `trt build arduino <modo>` y `trt flash arduino uno [modo]`; ESP32: solo `tools/upload.py` (sin modos ni HWID, PLANIFICADO). Ver `TRT-cli/docs/cli-reference.md`.
+`trt board hwid-pins [--platform stm32|arduino|esp32]` muestra los pines HWID de un perfil de placa. Arduino: `trt build arduino <modo>` y `trt flash arduino uno [modo]`; ESP32: solo `tools/upload.py` (sin modos ni HWID, PLANIFICADO). Ver `TRT-cli/docs/cli-reference.md`.

@@ -21,7 +21,7 @@ TRT es un framework para **controlar placas embebidas desde el PC con un mismo c
 
 **Hito Versión 1.0.0 (2026-11-26):** en una STM32 NUCLEO-L073RZ, TRT lee el HWID de la placa hija, comprueba si el modo instalado le corresponde (`0010 / 0010 MATCH`) y, si no, instala el correcto con `trt board update`. Ver [Modos y HWID](../02_Sistema/Modos_y_HWID.md).
 
-Después del hito: soporte de la NUCLEO-L476RG, HWID vigilado en marcha, encadenamiento de placas por I2C (ver [Protocolo I2C](../04_Software/Protocolo_I2C.md)) y comandos de desarrollo ocultos (`trt --dev`).
+Después del hito: soporte de la NUCLEO-L476RG, HWID vigilado en marcha, encadenamiento de placas por I2C (ver [Protocolo I2C](../04_Software/Protocolo_I2C.md)).
 
 Hito anterior (CLI 1.0.0, 2026-09-08): `trt board info 101` abre el puerto serie, envía tramas TRT a un Arduino Uno con TRT-core y muestra dirección, versión de firmware y build ID. Ver [Roadmap](Roadmap.md).
 

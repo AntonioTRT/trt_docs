@@ -38,7 +38,7 @@ Para entender el framework en 15 minutos, lee en este orden:
 
 **Hito Versión 1.0.0 (2026-11-26):** primer estado validado de la plataforma TRT. En una NUCLEO-L073RZ se validaron de extremo a extremo el runtime TRT-Core, el descubrimiento, el heartbeat, el reporte de HWID, la arquitectura de modos, la detección de MISMATCH y la actualización de firmware con `trt board update`, además del nuevo sistema de ayuda del CLI. No significa que todo esté terminado: las limitaciones abiertas están en [Modos y HWID](TRT-Docs/02_Sistema/Modos_y_HWID.md) y en `TRT-core/docs/release-1.0-readiness.md`.
 
-Después del hito: soporte de la NUCLEO-L476RG, HWID vigilado en marcha, encadenamiento de placas por I2C (Fase 1 y un salto de la Fase 2 en STM32; Arduino Uno como esclavo), Modo Base y HWID en Arduino y comandos de desarrollo ocultos (`trt --dev`). Plataformas: STM32 y Arduino validadas; ESP32 con runtime existente e integración PLANIFICADA.
+Después del hito: soporte de la NUCLEO-L476RG, HWID vigilado en marcha, encadenamiento de placas por I2C (Fase 1 y un salto de la Fase 2 en STM32; Arduino Uno como esclavo), Modo Base y HWID en Arduino. Plataformas: STM32 y Arduino validadas; ESP32 con runtime existente e integración PLANIFICADA.
 
 ## Estado de la documentación
 

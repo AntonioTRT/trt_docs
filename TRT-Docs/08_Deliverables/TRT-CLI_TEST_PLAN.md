@@ -6,7 +6,7 @@ Date: 2026-11-26
 Status: Baseline (Version 1.0.0 milestone)
 Owner: TBD
 
-> Classification: ACTIVE (baseline CLI test plan). Cases for `trt --dev` commands, `--board nucleo-l476rg` and chained boards (`trt boards` with `I2C` transport, `trt listen-verbose`) are not covered by case IDs here yet (PLANNED); the features themselves exist in TRT-CLI, and some automated tests exist (tests/test_node_model.py, tests/test_listen_service.py, tests/test_stm32_cli.py), mapping to case IDs TBD.
+> Classification: ACTIVE (baseline CLI test plan). Cases for `--board nucleo-l476rg` and chained boards (`trt boards` with `I2C` transport, `trt listen-verbose`) are not covered by case IDs here yet (PLANNED); the features themselves exist in TRT-CLI, and some automated tests exist (tests/test_node_model.py, tests/test_listen_service.py, tests/test_stm32_cli.py), mapping to case IDs TBD.
 
 ## Purpose
 
