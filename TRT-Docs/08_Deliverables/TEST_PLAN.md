@@ -6,7 +6,7 @@ Date: 2026-11-26
 Status: Baseline (Version 1.0.0 milestone)
 Owner: TBD
 
-> Classification: ACTIVE (baseline test plan). See also [TRT-CLI_TEST_PLAN](TRT-CLI_TEST_PLAN.md). Cases for chaining, the NUCLEO-L476RG and the Arduino Base Mode are not covered here yet (PLANNED).
+> Classification: ACTIVE (baseline test plan). See also [TRT-CLI_TEST_PLAN](TRT-CLI_TEST_PLAN.md). Cases for the NUCLEO-L476RG and the Arduino Base Mode are not covered here yet (PLANNED); chaining case statuses are updated inline (2026-12).
 
 ## Purpose
 
@@ -77,7 +77,7 @@ TC-FW-002: each Mode reports its name mode_<ID>_<name> through ACTIVE_MODE. Requ
 TC-FW-003: the board runs with no host connected. Requirement REQ-PRO-007. Not Validated.
 TC-FW-004: Mode behaviour. mode_0012_blink toggles LD2 (PA5, sampled over SWD); mode_0002_analog produces the 500 Hz pulse train on DAC1/PA4 (DAC1 data register alternates 0xFFF and 0x000). Requirement REQ-FW-003. Level 3. Validated on 2026-11-26.
 TC-FW-005: Base Mode fallback: with a MISMATCH the board runs the Base Mode, not the installed Mode. Requirement REQ-FW-010. Planned (not implemented).
-TC-FW-006: bounded HWID read: with a toggling ID line the board still boots within a stated time. Requirement REQ-FW-009. Planned.
+TC-FW-006: bounded HWID read: with a toggling ID line the board still boots within a stated time. Requirement REQ-FW-009. Planned (updated 2026-12: the bounded read is now implemented in code, 50 samples on STM32; this test case has not been run).
 
 ### Test cases: host
 
@@ -104,10 +104,10 @@ TC-HW-008: magnetic connector, contact resistance and bounce. Planned.
 
 ### Test cases: chaining
 
-TC-CHN-001: role detection for master, slave, standalone and dual master. Planned.
-TC-CHN-002: a frame is forwarded through one slave at 100 kHz. Planned.
+TC-CHN-001: role detection for master, slave, standalone and dual master. Planned (updated 2026-12: roles STANDALONE, MASTER and SLAVE are implemented on STM32 and a host test exists in trt-core/tests/chain_tests.cpp; no result is recorded in this plan (Not Validated); dual-master detection is not implemented).
+TC-CHN-002: a frame is forwarded through one slave at 100 kHz. Planned (updated 2026-12: one-hop forwarding is implemented on STM32; no result is recorded in this plan (Not Validated); TRT-core chaining.md reports a NUCLEO-L073RZ measurement of 1000/1000 replies).
 TC-CHN-003: descriptor and HWID agree; a mismatch gives a fault. Planned.
-TC-CHN-004: path ID routing at depth 1, 2 and 3. Planned.
+TC-CHN-004: path ID routing at depth 1, 2 and 3. Planned (updated 2026-12: path IDs are superseded by the board-address model; multi-hop is not implemented).
 TC-CHN-005: a bad CRC is dropped and retried. Planned.
 TC-CHN-006: hot-plug with 100 insertions and removals. Planned.
 TC-CHN-007: power budget refusal. Planned.

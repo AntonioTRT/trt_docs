@@ -36,7 +36,7 @@
 | **Open** | Needs an owner decision before PCB layout. A recommendation is given. |
 | **Reserved** | Name or range set aside; no behaviour defined yet. |
 
-Nothing in this specification is implemented in firmware or hardware yet. Section 19 lists what must change.
+At the 2026-11-26 baseline nothing in this specification was implemented in firmware or hardware. Updated 2026-12: roles, I2C segments (link address 0x10), address assignment (CHAIN_ASSIGN_ID 0x0020, CHAIN_TOPOLOGY 0x0021) and a one-hop command, BEAT and link-diagnostics (event CHAIN_LINK 0x9004) subset are implemented on STM32; Arduino Uno slave side in source only. Decision D-08 (path IDs) is superseded by the board-address model; multi-hop, descriptor, CRC16, hot-plug and update over the chain remain planned. Section 19 lists what must change.
 
 ## 1. Purpose and scope
 
@@ -74,7 +74,7 @@ The TRT Protocol V0.1 frame layout (`protocol-v0.1-wire-format.md`) is not chang
 | D-05 | Single I2C master per segment (the DP side). No multi-master. | Frozen |
 | D-06 | I2C speed 100 kHz for v0.1. 400 kHz only after validation. | Frozen |
 | D-07 | Fixed segment-local I2C addresses: node link 0x10, descriptor 0x50. No global address assignment. | Frozen |
-| D-08 | Routing by BOARD_ID. Path IDs 0x1000-0x1FFF encode the route. Static IDs 0x0001-0x0FFF stay as they are today. | Frozen |
+| D-08 | Routing by BOARD_ID. Path IDs 0x1000-0x1FFF encode the route. Static IDs 0x0001-0x0FFF stay as they are today. | Frozen (updated 2026-12: superseded in the implementation by board addresses x01 standalone / x02-x09 chained; see TRT-core `addressing.md`) |
 | D-09 | HWID is 4 bits and identifies the module **family**. 0x0 = no module, 0xF = fault. Detail comes from the descriptor. | Frozen |
 | D-10 | Module descriptor: 32 bytes at I2C address 0x50, CRC16 protected. | Frozen |
 | D-11 | Chain link frames carry a real CRC16 (CCITT-FALSE). The host link gains it through a FLAGS bit. | Frozen |
@@ -285,6 +285,8 @@ Because every DP has one occupant, two keypads on two DPs use the same address w
 
 ## 13. Routing and BOARD_ID (D-08)
 
+> Updated 2026-12: the implementation does not use path IDs; it assigns chained boards the addresses x02-x09 (TRT-core `addressing.md`, `chaining.md`). The text below is the original, superseded design.
+
 BOARD_ID is a 2-byte field in the frame; the layout is unchanged.
 
 | Range | Use |
@@ -448,7 +450,7 @@ Existing error IDs (0x0001-0x0006) are unchanged. Reserved new IDs, returned as 
 | R-08 | Path ID limits depth | Depth 3 is enough for the stated goal, extension path reserved |
 | R-09 | CRC rollout on the host link breaks old tools | Flag-based, old tools ignore it |
 | R-10 | Carrier PCB already advanced; connector change costs a respin | Decide now (still at placement) |
-| R-11 | Nothing here is implemented or validated | Validate per section 22 and the TEST_PLAN |
+| R-11 | Nothing here is implemented or validated (updated 2026-12: roles, one-hop link and address assignment are implemented on STM32; multi-hop, descriptor, CRC16 and hot-plug are not; no validation is recorded here) | Validate per section 22 and the TEST_PLAN |
 
 ## 22. Validation checkpoints
 
