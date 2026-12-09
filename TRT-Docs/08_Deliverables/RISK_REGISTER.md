@@ -6,6 +6,8 @@ Date: 2026-11-26
 Status: Living document. Review at every milestone.
 Owner: TBD
 
+> Classification: ACTIVE (canonical living register). Spanish onboarding summary: [Riesgos](../07_Gestion/Riesgos.md). Some risks were mitigated after 2026-11-26 (bounded HWID read on STM32, Uno static-memory build, Arduino Base Mode); update their status at the next milestone review.
+
 ## Purpose
 
 This document lists project risks with their rating, mitigation and status. It is a reusable template for any project, filled in for TRT.

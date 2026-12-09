@@ -1,6 +1,6 @@
 # BOM (lista de materiales)
 
-> Estado: Pendiente. No hay BOM exportada en el repositorio.
+> Estado: PLANIFICADO (pendiente). No hay BOM exportada en el repositorio.
 
 ## Fuente de la información
 

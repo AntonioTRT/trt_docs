@@ -6,6 +6,8 @@ Date: 2026-11-26
 Status: Baseline (Version 1.0.0 milestone)
 Owner: TBD
 
+> Classification: ACTIVE (canonical formal document; baseline of 2026-11-26). Spanish onboarding summary: [Requisitos del sistema](../02_Sistema/Requisitos_Sistema.md). Later work is not reflected in the status markings below: NUCLEO-L476RG support, the runtime HWID monitor and bounded boot read (STM32, Arduino monitor), I2C chaining Phase 1 plus a one-hop Phase 2 on STM32 (Arduino Uno slave only), and the Arduino Base Mode. Current implementation status: TRT-core `docs/platform-status.md`, `chaining.md`, `addressing.md`, `modes.md`.
+
 ## Purpose
 
 This document states what the system must do and the constraints it works under. It is the reference for design, test and acceptance. It is written as a reusable template: the structure applies to any engineering project, and the content below is filled in for TRT.

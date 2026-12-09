@@ -6,6 +6,8 @@ Date: 2026-11-26
 Status: Baseline (Version 1.0.0 milestone). Covers the STM32 hardware validation of 2026-11-26; the 2026-10-30 partial report is kept below as history.
 Owner: TBD
 
+> Classification: ACTIVE for the 2026-11-26 STM32 report; the 2026-10-30 partial report below is LEGACY history kept for traceability.
+
 ## Purpose
 
 This document is the formal summary of a test campaign: what was tested, in which environment, the results, the problems found and the conclusions. It is a reusable template for any project, filled in for TRT. Detailed entries are in TEST_RESULTS.md.

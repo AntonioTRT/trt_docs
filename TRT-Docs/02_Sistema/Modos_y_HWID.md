@@ -78,4 +78,4 @@ Cada placa envía `HEARTBEAT` (`0x9001`) una vez por segundo, solo en sentido pl
 
 ## Estado y limitaciones (hito 1.0.0)
 
-Validado en una NUCLEO-L073RZ (COM9): lectura de HWID (comprobada contra los registros por SWD), detección de MISMATCH, `trt board update` de extremo a extremo (~16 s), visualización MATCH/MISMATCH y heartbeat. Pendiente: retorno al Modo Base ante MISMATCH, lectura de HWID con límite de intentos, LED de estado, modos en Arduino y ESP32, CRC16, versión/BUILD_ID por compilación, Board ID. Lista completa: `TRT-core/docs/release-1.0-readiness.md`.
+Validado en una NUCLEO-L073RZ (COM9): lectura de HWID (comprobada contra los registros por SWD), detección de MISMATCH, `trt board update` de extremo a extremo (~16 s), visualización MATCH/MISMATCH y heartbeat. Pendiente (PLANIFICADO): retorno al Modo Base ante MISMATCH, LED de estado, modos adicionales en Arduino y modos en ESP32, CRC16, versión/BUILD_ID por compilación, Board ID. Ya resuelto después del hito: la lectura de HWID en el arranque tiene límite de intentos (STM32) y el HWID se revisa cada 100 ms en marcha (STM32 y Arduino). Lista completa: `TRT-core/docs/release-1.0-readiness.md`.

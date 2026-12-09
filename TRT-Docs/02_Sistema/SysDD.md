@@ -3,7 +3,9 @@
 ## 1. Visión General de la Plataforma
 La plataforma **TRT** es un ecosistema modular de desarrollo y control embebido diseñado para estandarizar la interacción entre herramientas de software de línea de comandos, núcleos de procesamiento central y arquitecturas de hardware heterogéneas. 
 
-El propósito de este documento es servir como **punto de entrada** para desarrolladores, ingenieros y colaboradores, permitiendo comprender rápidamente la arquitectura general y el funcionamiento del sistema sin necesidad de revisar todo el código fuente[cite: 1].
+El propósito de este documento es servir como **punto de entrada** para desarrolladores, ingenieros y colaboradores, permitiendo comprender rápidamente la arquitectura general y el funcionamiento del sistema sin necesidad de revisar todo el código fuente.
+
+> Estado: Vigente (visión general). El detalle formal de arquitectura está en [ARCHITECTURE](../08_Deliverables/ARCHITECTURE.md) (documento canónico).
 
 ---
 
@@ -63,7 +65,8 @@ TRT está diseñado con portabilidad en mente, ofreciendo soporte nativo o adapt
   * `TRT-CLI`: descubrimiento, consultas, `trt board update` (HWID → modo, compilación, grabación, verificación), vista MATCH/MISMATCH común y sistema de ayuda en tres niveles.
   * `TRT-Core`: runtime, heartbeat, consulta HWID, arquitectura de modos (`mode_<ID>_<nombre>`) con Modo Base.
   * `TRT-HW`: esquemáticos de la placa base y de las primeras placas hijas.
-* Arduino y ESP32 aún no tienen la arquitectura de modos. Ver [Modos y HWID](Modos_y_HWID.md).
+* Después del hito: NUCLEO-L476RG soportada, encadenamiento I2C (Fase 1 y un salto de la Fase 2) en STM32 y esclavo en Arduino Uno, y HWID vigilado en marcha.
+* Arduino tiene el Modo Base y la lectura de HWID en código (compilado para el Uno); ESP32 aún no tiene la arquitectura de modos (PLANIFICADO). Ver [Modos y HWID](Modos_y_HWID.md).
 
 ### 5.2 Funcionalidades Planificadas y Visión Futura
 * Optimización de los protocolos de transporte de datos y reducción de latencia en el *heartbeat*.

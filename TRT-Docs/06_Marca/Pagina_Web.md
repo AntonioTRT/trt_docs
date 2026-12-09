@@ -1,6 +1,6 @@
 # Página web
 
-> Estado: Pendiente. No hay sitio web ni maqueta en los repositorios.
+> Estado: PLANIFICADO (pendiente). No hay sitio web ni maqueta en los repositorios.
 
 Por definir: secciones, enlaces a la documentación pública y recursos de soporte.
 

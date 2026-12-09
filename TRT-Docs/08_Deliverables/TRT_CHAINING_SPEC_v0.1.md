@@ -9,6 +9,8 @@
 | Applies to | TRT Carrier Board (STM32G474), TRT Daughter Board platform, TRT-Core runtime, TRT Protocol V0.1 (frame layout unchanged) |
 | Owner | TBD |
 
+> Classification: ACTIVE for the HWID code table (D-09), which TRT-core and TRT-cli implement; PLANNED for the rest (descriptor, multi-hop routing, CRC16, module hot-plug, 20-position TRT Port). **Implementation status (2026-12):** roles, I2C segments, address assignment and a one-hop command/BEAT subset run on STM32 (NUCLEO-L073RZ and NUCLEO-L476RG) with an Arduino Uno slave. **Decision D-08 (path IDs) is superseded in the implementation** by the deterministic board-address model x01 / x02-x09 (TRT-core `docs/addressing.md`, `docs/chaining.md`); the link address is 0x10. Spanish summaries: [Protocolo I2C](../04_Software/Protocolo_I2C.md), [Modos y HWID](../02_Sistema/Modos_y_HWID.md).
+
 ## 0. Document control
 
 ### 0.1 Revision history

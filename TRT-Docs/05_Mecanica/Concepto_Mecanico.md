@@ -1,6 +1,6 @@
 # Concepto mecánico
 
-> Estado: Pendiente. No hay archivos mecánicos (CAD, planos) en los repositorios.
+> Estado: PLANIFICADO (pendiente). No hay archivos mecánicos (CAD, planos) en los repositorios.
 
 Por definir: carcasas de la placa base y de las placas hijas, tolerancias, materiales (impresión 3D o moldeo) y ergonomía de la superficie de control.
 

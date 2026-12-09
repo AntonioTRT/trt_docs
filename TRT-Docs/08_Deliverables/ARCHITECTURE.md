@@ -6,6 +6,8 @@ Date: 2026-11-26
 Status: Baseline (Version 1.0.0 milestone)
 Owner: TBD
 
+> Classification: ACTIVE (canonical formal document; baseline of 2026-11-26). Spanish onboarding summary: [SysDD](../02_Sistema/SysDD.md) and [Arquitectura del sistema](../02_Sistema/Arquitectura_Sistema.md). Later work is not reflected in the status markings below: NUCLEO-L476RG support, the runtime HWID monitor and bounded boot read (STM32, Arduino monitor), I2C chaining Phase 1 plus a one-hop Phase 2 on STM32 (Arduino Uno slave only), and the Arduino Base Mode. Current implementation status: TRT-core `docs/platform-status.md`, `chaining.md`, `addressing.md`, `modes.md`.
+
 ## Purpose
 
 This document describes the structure of the system, the decisions behind it and the state of each part. Detailed hardware and software design are in HWDD.md and SWDD.md. Chaining decisions are in TRT_CHAINING_SPEC_v0.1.md. The structure is reusable for other projects.

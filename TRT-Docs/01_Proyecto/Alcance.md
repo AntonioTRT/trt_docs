@@ -1,5 +1,7 @@
 # Alcance del proyecto TRT
 
+> Estado: Vigente (alcance de alto nivel). Plataformas: STM32 (NUCLEO-L073RZ y NUCLEO-L476RG validadas), Arduino (Uno validado, incluido el lado esclavo I2C) y ESP32 (runtime existente, integración planificada). El simulador y el control remoto de periféricos siguen las reservas de [Fuera de alcance](Fuera_De_Alcance.md).
+
 ## Conectividad
 
 - El dispositivo podrá conectarse a una computadora mediante USB.

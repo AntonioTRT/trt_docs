@@ -6,6 +6,8 @@ Date: 2026-11-26
 Status: Baseline (Version 1.0.0 milestone)
 Owner: TBD
 
+> Classification: ACTIVE (baseline test plan). See also [TRT-CLI_TEST_PLAN](TRT-CLI_TEST_PLAN.md). Cases for chaining, the NUCLEO-L476RG and the Arduino Base Mode are not covered here yet (PLANNED).
+
 ## Purpose
 
 This document defines how the system is verified: levels, environments, cases, criteria and procedures. It is a reusable template for any project, filled in for TRT. Results are recorded in TEST_RESULTS.md and summarised in TEST_REPORT.md.

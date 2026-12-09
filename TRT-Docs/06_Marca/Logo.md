@@ -1,6 +1,6 @@
 # Logo
 
-> Estado: Pendiente. No hay archivos de logo en los repositorios.
+> Estado: PLANIFICADO (pendiente). No hay archivos de logo en los repositorios.
 
 Por definir: versiones aprobadas, formatos y normas de uso. Ver [Nombres del proyecto](../01_Proyecto/Nombres_Proyecto.md).
 

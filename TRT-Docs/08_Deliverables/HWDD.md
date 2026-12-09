@@ -6,6 +6,8 @@ Date: 2026-11-26
 Status: Baseline (Version 1.0.0 milestone)
 Owner: TBD
 
+> Classification: ACTIVE (canonical formal document; baseline of 2026-11-26; items marked Planned are PLANNED). Spanish onboarding summary: [HWDD](../03_Hardware/HWDD.md). The 16 or 20 pin carrier connector question stays open (O-13).
+
 ## Purpose
 
 This document describes the hardware: its parts, interfaces, power, manufacturing and test. It is a reusable template for hardware projects, filled in for TRT.

@@ -34,9 +34,10 @@ Cada familia implementa las interfaces y un `ITransport`, registra capacidades y
 
 | Familia | Estado |
 |---|---|
-| `arduino` | Integrada (runtime serie en `boards/arduino/runtime`); validada en el hito de 2026-09-08; sin HWID ni modos todavía |
-| `stm32` | Integrada y validada (hito 1.0.0): proyecto STM32CubeIDE `TRT-stm32/am modulation` con HWID y arquitectura de modos, dirección 201 |
-| `esp32`, `rp2040`, `simulator` | Solo estructura |
+| `arduino` | Integrada (runtime serie en `boards/arduino/runtime`, variante de memoria estática); validada en el Uno (2026-09-08), con Modo Base, lectura de HWID y enlace I2C esclavo en código |
+| `stm32` | Integrada y validada: proyecto STM32CubeIDE `TRT-stm32/am modulation` con HWID, arquitectura de modos, dirección 201 y encadenamiento I2C; NUCLEO-L073RZ (hito 1.0.0) y NUCLEO-L476RG (`--board`) |
+| `esp32` | Runtime existente (`boards/esp32/runtime`, dirección 301), sin validar en hardware; sin modos ni HWID (PLANIFICADO) |
+| `rp2040`, `simulator` | RP2040: solo estructura (PLANIFICADO); simulador: placa de pruebas |
 
 ## Flujo en ejecución
 
@@ -58,7 +59,7 @@ Toda implementación debe emitir el evento HEARTBEAT (`FLAGS 0x02`, `COMMAND 0x9
 
 ## Modos y HWID
 
-Cada imagen de firmware es **TRT-Core + Modo Base + un modo** (`mode_<ID>_<nombre>`, ID = código HWID de la placa hija). Al arrancar, el lanzador lee el HWID, arranca TRT-Core (Modo Base) y llama al modo. El firmware informa HWID (`0x000B`) y modo instalado (`0x000A`). Hoy solo STM32. Ver [Modos y HWID](../02_Sistema/Modos_y_HWID.md).
+Cada imagen de firmware es **TRT-Core + Modo Base + un modo** (`mode_<ID>_<nombre>`, ID = código HWID de la placa hija). Al arrancar, el lanzador lee el HWID, arranca TRT-Core (Modo Base) y llama al modo. El firmware informa HWID (`0x000B`) y modo instalado (`0x000A`). Hoy STM32 completo; Arduino con Modo Base y HWID en código; ESP32 sin modos (PLANIFICADO). Ver [Modos y HWID](../02_Sistema/Modos_y_HWID.md).
 
 ## Conceptos clave
 
@@ -69,7 +70,7 @@ Cada imagen de firmware es **TRT-Core + Modo Base + un modo** (`mode_<ID>_<nombr
 
 ## Implementado hoy vs. diseñado
 
-Implementado: parser/encoder, dispatcher, capacidades, `SystemService` con los comandos V0.1 y las extensiones (UPTIME, RUNTIME, ACTIVE_MODE, HWID), simulador y pruebas, runtimes Arduino, ESP32 y STM32, heartbeat, arquitectura de modos en STM32. Diseñado pero sin implementar: máquina de estados, servicios de encoder/botón/LED, cola de eventos, configuración persistente, validación CRC16, variante AVR, retorno al Modo Base ante MISMATCH, LED de estado, modos en Arduino y ESP32.
+Implementado: parser/encoder, dispatcher, capacidades, `SystemService` con los comandos V0.1 y las extensiones (UPTIME, RUNTIME, ACTIVE_MODE, HWID), simulador y pruebas, runtimes Arduino, ESP32 y STM32, heartbeat, arquitectura de modos en STM32, encadenamiento I2C (STM32; Arduino esclavo). Diseñado pero sin implementar: máquina de estados, servicios de encoder/botón/LED, cola de eventos, configuración persistente, validación CRC16, retorno al Modo Base ante MISMATCH, LED de estado, modos adicionales en Arduino y modos en ESP32 (PLANIFICADO).
 
 ## Cómo añadir una placa
 

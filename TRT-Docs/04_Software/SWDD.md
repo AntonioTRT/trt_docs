@@ -1,6 +1,6 @@
 # SWDD: visión general del software
 
-> Estado: Vigente.
+> Estado: Vigente. Resumen de onboarding; el diseño formal es [SWDD](../08_Deliverables/SWDD.md) (documento canónico, línea base 2026-11-26).
 
 ## Qué incluye
 
@@ -27,4 +27,4 @@ Ambos hablan el [Protocolo TRT](../02_Sistema/Protocolo_TRT.md) y no comparten c
 ## Convenciones
 
 - Documentación de repos: `docs/` de cada repositorio (inglés). Documentación de onboarding: `trt_docs` (español).
-- El [bus I2C entre módulos](Protocolo_I2C.md) aún no está especificado.
+- El [bus I2C](Protocolo_I2C.md) se usa ya para el encadenamiento de placas; el bus de módulos/descriptor sigue PLANIFICADO.

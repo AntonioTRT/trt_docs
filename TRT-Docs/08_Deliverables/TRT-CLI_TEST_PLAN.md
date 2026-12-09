@@ -6,6 +6,8 @@ Date: 2026-11-26
 Status: Baseline (Version 1.0.0 milestone)
 Owner: TBD
 
+> Classification: ACTIVE (baseline CLI test plan). Cases for `trt --dev` commands, `--board nucleo-l476rg` and chained boards (`trt boards` with `I2C` transport, `trt listen-verbose`) are not covered yet (PLANNED).
+
 ## Purpose
 
 This document defines how the TRT-CLI host tool (the `trt` command, Python, Typer and pyserial) is tested: what is tested, at which level, with which tools, and which test cases apply. It refines the host section of TEST_PLAN.md (TC-CLI-001 to TC-CLI-005) into a complete set of cases. Results are recorded in TEST_RESULTS.md and summarised in TEST_REPORT.md.

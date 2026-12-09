@@ -6,6 +6,8 @@ Date: 2026-11-26
 Status: Baseline (Version 1.0.0 milestone)
 Owner: TBD
 
+> Classification: ACTIVE (canonical formal document; baseline of 2026-11-26). Spanish onboarding summary: [Roadmap](../01_Proyecto/Roadmap.md). Later work is not reflected in the status markings below: NUCLEO-L476RG support, the runtime HWID monitor and bounded boot read (STM32, Arduino monitor), I2C chaining Phase 1 plus a one-hop Phase 2 on STM32 (Arduino Uno slave only), and the Arduino Base Mode. Current implementation status: TRT-core `docs/platform-status.md`, `chaining.md`, `addressing.md`, `modes.md`.
+
 ## Purpose
 
 This document gives the plan: where the project is, the phases, the milestones, the near-term plan and the stopping points. It is a reusable template for project planning, filled in for TRT.

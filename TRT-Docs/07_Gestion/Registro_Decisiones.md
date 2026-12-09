@@ -1,6 +1,6 @@
 # Registro de decisiones
 
-> Estado: Vigente. Decisiones inferidas de la documentación de los repositorios; añadir fecha cuando se conozca.
+> Estado: Vigente (registro histórico: no se borran entradas). Las decisiones D-xx de la especificación y las del apartado de decisiones de [ARCHITECTURE](../08_Deliverables/ARCHITECTURE.md) numeran por separado. Decisiones inferidas de la documentación de los repositorios; añadir fecha cuando se conozca.
 
 | # | Decisión | Motivo |
 |---|---|---|
@@ -21,3 +21,6 @@
 | 15 | (2026-11) Actualización dirigida por el PC: `trt board update` compara HWID y modo, compila, graba, reinicia y verifica | Validar el flujo de producción antes de tener bootloader |
 | 16 | (2026-11) Ayuda del CLI en tres niveles y comandos simulados ocultos | Que un usuario nuevo entienda el flujo en segundos |
 | 17 | (2026-11-26) Hito Versión 1.0.0 con limitaciones documentadas | Congelar una línea base validada antes de la siguiente fase |
+| 18 | (2026-12) Direcciones de placa deterministas x01 / x02–x09 en lugar de los path IDs de D-08 de la especificación de encadenamiento; el enlace I2C usa la dirección oculta `0x10` | El usuario escribe solo direcciones TRT (`trt board info 202`); ver `TRT-core/docs/addressing.md` |
+| 19 | (2026-12) HWID vigilado en marcha (muestras cada 100 ms, 3 iguales) y lectura de arranque acotada | Seguir un cambio de placa hija sin reiniciar y no bloquear el arranque |
+| 20 | (2026-12) Perfiles de placa STM32 (`--board nucleo-l073rz`, `nucleo-l476rg`) y comandos de desarrollo ocultos (`trt --dev`) | Varias NUCLEO con el mismo proyecto; herramientas de desarrollo fuera de la ayuda de usuario |
