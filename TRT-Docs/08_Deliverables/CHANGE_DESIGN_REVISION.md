@@ -6,6 +6,8 @@ Date: 2026-11-26
 Status: Living log. Add an entry per change; never delete entries.
 Owner: TBD
 
+> Classification: ACTIVE (historical log kept for traceability; entries are never deleted). Changes after CDR-018 (L476RG, HWID monitor, chaining implementation) are not yet logged here.
+
 ## Purpose
 
 This document records every design change to hardware, firmware, host, protocol and documentation: the reason, the impact and who approved it. It is a reusable change-control template for any project, filled in for TRT.

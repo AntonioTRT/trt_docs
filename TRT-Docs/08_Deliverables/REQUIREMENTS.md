@@ -6,6 +6,8 @@ Date: 2026-11-26
 Status: Baseline (Version 1.0.0 milestone)
 Owner: TBD
 
+> Classification: ACTIVE (canonical formal document; baseline of 2026-11-26). Spanish onboarding summary: [Requisitos del sistema](../02_Sistema/Requisitos_Sistema.md). Status labels are the 2026-11-26 baseline. Labels made stale by later work (bounded HWID boot read and runtime HWID monitor, I2C chaining on STM32, Arduino Base Mode) are updated inline as "(updated 2026-12: ...)"; other later work is not reflected. Current implementation status: TRT-core `docs/platform-status.md`, `chaining.md`, `addressing.md`, `modes.md`.
+
 ## Purpose
 
 This document states what the system must do and the constraints it works under. It is the reference for design, test and acceptance. It is written as a reusable template: the structure applies to any engineering project, and the content below is filled in for TRT.
@@ -77,9 +79,9 @@ REQ-PRO-005 (Should): A board emits HEARTBEAT (command 0x9001, FLAGS 0x02) about
 
 REQ-PRO-006 (Must): CRC16 is computed and verified. Status: Planned. Version 0.1 sends 0x0000 and the value is not validated. The chaining specification proposes CRC-16/CCITT-FALSE. Required before a formal release.
 
-REQ-PRO-007 (Must): The runtime never blocks its main loop and keeps working with no host. Status: Not Validated. Known gap: hwid_read() at boot is unbounded, so a bouncing ID line could hang the boot.
+REQ-PRO-007 (Must): The runtime never blocks its main loop and keeps working with no host. Status: Not Validated. Known gap: hwid_read() at boot was unbounded, so a bouncing ID line could hang the boot (updated 2026-12: now bounded at 50 samples on STM32 and five reads on Arduino; no hardware test of the bounded path is recorded).
 
-REQ-PRO-008 (Must): Boards that read a HWID answer the query HWID (0x000B) with DATA of 2 bytes, big-endian; a runtime that reads no HWID answers NACK unsupported. The handler is opt-in, so the Arduino Uno 12-entry handler table uses 11 entries. Status: Validated on STM32 on 2026-11-26 (value 0010 read and checked against the raw GPIOB registers over SWD). Arduino and ESP32: Planned (no HWID read).
+REQ-PRO-008 (Must): Boards that read a HWID answer the query HWID (0x000B) with DATA of 2 bytes, big-endian; a runtime that reads no HWID answers NACK unsupported. The handler is opt-in, so the Arduino Uno 12-entry handler table uses 11 entries. Status: Validated on STM32 on 2026-11-26 (value 0010 read and checked against the raw GPIOB registers over SWD). Arduino and ESP32: Planned (no HWID read) (updated 2026-12: Arduino now reads and answers HWID in source: Implemented; not re-validated on hardware; ESP32 still Planned).
 
 REQ-PRO-009 (Must): The serial receive path recovers from UART errors (overrun, noise, framing, parity) and keeps answering commands. Status: Validated on STM32 on 2026-11-26 after the fix that clears ORE, NE, FE and PE; verified with a 2000-byte junk burst.
 
@@ -87,13 +89,13 @@ REQ-PRO-009 (Must): The serial receive path recovers from UART errors (overrun, 
 
 REQ-FW-001 (Must): One TRT-Core source tree for all platforms, varied only by feature flags. Status: Implemented.
 REQ-FW-002 (Must): Support Arduino Uno, ESP32, STM32 and the simulator. Status: Not Validated overall. STM32 Validated on 2026-11-26; Arduino and ESP32 not compiled with the current TRT-Core; simulator tests not run (no host C++ compiler).
-REQ-FW-003 (Should): Modes are selected at build time and share one TRT-Core and one Base Mode; each image is TRT-Core plus Base Mode plus one Mode. Status: Validated on STM32 on 2026-11-26 (all eight Modes build with STM32CubeIDE 2.2.0 GCC 14.3.1, no warnings, about 62.7 KB of 192 KB flash). Arduino and ESP32: Planned.
-REQ-FW-004 (Should): Each Mode declares its name, reported by ACTIVE_MODE. Status: Validated on STM32 on 2026-11-26 (mode_0002_analog and mode_0012_blink reported). Arduino and ESP32 report sketch names (CLI shows NO MODE).
+REQ-FW-003 (Should): Modes are selected at build time and share one TRT-Core and one Base Mode; each image is TRT-Core plus Base Mode plus one Mode. Status: Validated on STM32 on 2026-11-26 (all eight Modes build with STM32CubeIDE 2.2.0 GCC 14.3.1, no warnings, about 62.7 KB of 192 KB flash). Arduino and ESP32: Planned (updated 2026-12: Arduino Base Mode is Implemented in source, not re-validated on hardware; ESP32 still Planned).
+REQ-FW-004 (Should): Each Mode declares its name, reported by ACTIVE_MODE. Status: Validated on STM32 on 2026-11-26 (mode_0002_analog and mode_0012_blink reported). Arduino and ESP32 report sketch names (CLI shows NO MODE) (updated 2026-12: Arduino now reports mode_0000_base in source, not re-validated on hardware; ESP32 still reports a sketch name).
 REQ-FW-005 (Must): Module drivers for each daughter-board family. Status: Planned. The module folders exist and are empty. On STM32 keypad, encoder, display_i2c, display_spi and led are placeholder Modes that run the Base Mode only.
 REQ-FW-006 (Must): Module discovery by HWID and descriptor. Status: HWID read Validated on STM32 on 2026-11-26; descriptor Planned.
 REQ-FW-007 (Must): Firmware identifies itself: board address, name, revision, build ID and family. Status: Validated on STM32 on 2026-11-26 (address 201, name am-modulation, firmware 0.1.0, BUILD_ID 000001). Note: BUILD_ID and firmware version are fixed in every image and not stamped per build (Planned).
-REQ-FW-008 (Must): Modes are named mode_<ID 4 decimal digits>_<name>, with the Mode ID equal to the HWID code, following the frozen Mode table aligned to TRT_CHAINING_SPEC_v0.1 decision D-09 (0000 base, 0002 analog, 0003 keypad, 0004 encoder, 0005 display_i2c, 0006 display_spi, 0007 led, 0012 blink; 0001 means a self-describing module with no Mode). Status: Implemented on STM32; Validated on 2026-11-26. Arduino and ESP32: Planned.
-REQ-FW-009 (Must): The firmware reads the HWID at boot from four ID lines with three identical samples. Status: Validated on STM32 on 2026-11-26 (NUCLEO pins D3 PB3 bit 0, D4 PB5 bit 1, D5 PB4 bit 2, D6 PB10 bit 3, internal pull-downs). Gap: the read is unbounded (see RISK_REGISTER.md).
+REQ-FW-008 (Must): Modes are named mode_<ID 4 decimal digits>_<name>, with the Mode ID equal to the HWID code, following the frozen Mode table aligned to TRT_CHAINING_SPEC_v0.1 decision D-09 (0000 base, 0002 analog, 0003 keypad, 0004 encoder, 0005 display_i2c, 0006 display_spi, 0007 led, 0012 blink; 0001 means a self-describing module with no Mode). Status: Implemented on STM32; Validated on 2026-11-26. Arduino and ESP32: Planned (updated 2026-12: Arduino Base Mode is Implemented in source, not re-validated on hardware; ESP32 still Planned).
+REQ-FW-009 (Must): The firmware reads the HWID at boot from four ID lines with three identical samples. Status: Validated on STM32 on 2026-11-26 (NUCLEO pins D3 PB3 bit 0, D4 PB5 bit 1, D5 PB4 bit 2, D6 PB10 bit 3, internal pull-downs). Gap: the read is unbounded (see RISK_REGISTER.md) (updated 2026-12: the boot read is now bounded, 50 samples on STM32 and five reads on Arduino, and a runtime HWID monitor re-reads it; no hardware test of the bounded path is recorded).
 REQ-FW-010 (Should): On MISMATCH between HWID and the installed Mode the firmware runs the Base Mode instead of the wrong Mode. Status: Planned (designed, not implemented). Today a mismatched board still runs its wrong Mode.
 REQ-FW-011 (Should): A status LED service shows the board state. Status: Planned (standard defined, not implemented; mode_0012_blink currently drives LD2).
 REQ-FW-012 (Should): Firmware version and BUILD_ID are stamped per build. Status: Planned. The BUILD_ID formatting no longer uses iostream (flash overflow fixed on 2026-11-26).
@@ -106,7 +108,7 @@ REQ-CLI-003 (Should): Listen for events. Status: Validated on STM32 on 2026-11-2
 REQ-CLI-004 (Should): Build and flash STM32 Modes separately (`trt build stm32 <mode>`, `trt flash stm32 [mode]`), and list Modes (`trt list-modes stm32`, formerly list-programs, kept as a hidden alias). The tools are found inside an STM32CubeIDE install under C:\ST when not on PATH. Status: Validated on 2026-11-26 with STM32CubeIDE 2.2.0.
 REQ-CLI-005 (Should): Layered code: commands, services, protocol, transport. Status: Implemented.
 REQ-CLI-006 (Should): Run on Windows, Linux and macOS with Python 3.13 or later. Status: Not Validated; only Windows used.
-REQ-CLI-007 (Should): Show chain topology and modules. Status: Planned.
+REQ-CLI-007 (Should): Show chain topology and modules. Status: Planned (updated 2026-12: chained boards are discovered and listed by `trt boards` with transport I2C and parent, and `trt listen-verbose` shows link frames: partly Implemented; modules and a full topology view remain Planned).
 REQ-CLI-008 (Must): `trt board update <address>` reads the HWID and the installed Mode, selects mode_<HWID>_* from the STM32 project and, on mismatch, builds, flashes over SWD (verify and reset), waits for the reboot and verifies MATCH. `--check` only reports: exit 0 on MATCH, 1 otherwise, 2 if the firmware has no HWID. Status: Validated on 2026-11-26 (check reported MISMATCH with exit 1 with the Base Mode installed; update installed mode_0002_analog and verified MATCH in about 16 s, exit 0; a pre-rename image showing NO MODE was also replaced). Limits: STM32 over SWD only, no bootloader, one ST-LINK at a time.
 REQ-CLI-009 (Must): `trt boards`, `trt discover` and `trt board info` show the same status: board address, name, firmware build, Mode, HWID read / expected and status (MATCH, MISMATCH, NO HWID, NO MODE). Status: Validated on 2026-11-26 (all three show 0010 / 0010 MATCH).
 REQ-CLI-010 (Should): Help is layered: `trt` shows a Quick Start, `trt --help` the grouped commands and `trt help` the full reference. Simulated (mock) commands are hidden from help but stay callable. Status: Implemented (TRT-CLI 1.0.0).
@@ -125,10 +127,10 @@ REQ-HW-007 (Must): Power budget per carrier, port and module. Status: Planned. T
 
 ### Chaining requirements
 
-REQ-CHN-001 (Must): The USB-attached carrier is master; chained carriers are slaves. Status: Planned.
-REQ-CHN-002 (Must): I2C segments, one master per segment, depth up to 3. Status: Planned.
+REQ-CHN-001 (Must): The USB-attached carrier is master; chained carriers are slaves. Status: Planned (updated 2026-12: Implemented on STM32 (roles STANDALONE, MASTER, SLAVE); Arduino Uno slave side in source only; no validation record in these deliverables).
+REQ-CHN-002 (Must): I2C segments, one master per segment, depth up to 3. Status: Planned (updated 2026-12: one hop is Implemented on STM32; depth up to 3 remains Planned).
 REQ-CHN-003 (Must): HWID identifies the module family and a descriptor gives details. Status: Planned.
-REQ-CHN-004 (Must): Frames are routed by BOARD_ID across the chain. Status: Planned.
+REQ-CHN-004 (Must): Frames are routed by BOARD_ID across the chain. Status: Planned (updated 2026-12: one-hop forwarding by board address (x02-x09) is Implemented on STM32; path IDs are superseded; multi-hop remains Planned).
 REQ-CHN-005 (Must): CRC16 on every chain link. Status: Planned.
 REQ-CHN-006 (Must): Hot-plug of modules and slave carriers. Status: Planned.
 REQ-CHN-007 (Should): Power budget enforced by the master. Status: Planned.

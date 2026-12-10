@@ -6,6 +6,8 @@ Date: 2026-11-26
 Status: Living document. Review at every milestone.
 Owner: TBD
 
+> Classification: ACTIVE (canonical living register). Spanish onboarding summary: [Riesgos](../07_Gestion/Riesgos.md). Status of RSK-022 and RSK-025 was updated in 2026-12 for later work (bounded HWID read, Arduino Base Mode in source); other statuses are the 2026-11-26 review and are due for the next milestone review.
+
 ## Purpose
 
 This document lists project risks with their rating, mitigation and status. It is a reusable template for any project, filled in for TRT.
@@ -83,20 +85,21 @@ RSK-020. There is no regulatory or EMC plan. Area: compliance. Likelihood 3, imp
 
 RSK-021. Knowledge sits with few people and there is no continuous integration. Area: project. Likelihood 3, impact 3, score 9. Mitigation: add continuous integration for pytest and the C++ tests. Owner TBD. Open.
 
-RSK-022. hwid_read() is unbounded: it waits for three identical samples with no limit, so a bouncing or floating ID line (for example during hot-plug or with a poor contact) could hang the boot before TRT-Core starts, leaving the board silent. Area: firmware. Likelihood 2, impact 4, score 8. Mitigation: bound the number of attempts and fall back to a defined value (fault code or Base Mode) after the limit; next development phase item 1. Owner TBD. Open.
+RSK-022. hwid_read() is unbounded: it waits for three identical samples with no limit, so a bouncing or floating ID line (for example during hot-plug or with a poor contact) could hang the boot before TRT-Core starts, leaving the board silent. Area: firmware. Likelihood 2, impact 4, score 8. Mitigation: bound the number of attempts and fall back to a defined value (fault code or Base Mode) after the limit; next development phase item 1. Owner TBD. Mitigating (updated 2026-12: the STM32 boot read is bounded at 50 samples and a runtime HWID monitor corrects a late value; the Arduino boot read is bounded to five reads; no hardware test of the bounded path is recorded; the Base Mode fallback is still absent, see RSK-023).
 
 RSK-023. A wrong Mode runs on MISMATCH: today a board whose installed Mode does not match the HWID still runs that Mode and may drive outputs (for example the DAC pulse train or LD2) into a daughter board of another family. Area: firmware and hardware. Likelihood 3, impact 4, score 12. Mitigation: implement the designed Base Mode fallback (do not run the Mode on mismatch); meanwhile run `trt board update <address> --check` before attaching a daughter board. Owner TBD. Open.
 
 RSK-024. CRC16 is absent at the Version 1.0.0 milestone: frames are sent with 0x0000 and not validated, while `trt board update` takes build and flash decisions from the HWID and ACTIVE_MODE replies. A corrupted reply could cause an unnecessary or wrong update. Related to RSK-005. Area: protocol and host. Likelihood 2, impact 4, score 8. Mitigation: implement CRC-16/CCITT-FALSE before a formal release; the post-flash MATCH verification limits the impact. Owner TBD. Open.
 
-RSK-025. Arduino and ESP32 runtimes drift from TRT-Core: renamed in code but not compiled since the HWID, ACTIVE_MODE and BUILD_ID changes, with no Mode layout and no HWID. Area: firmware. Likelihood 4, impact 3, score 12. Mitigation: Arduino and ESP32 Mode architecture and rebuild (milestone M2). Owner TBD. Open.
+RSK-025. Arduino and ESP32 runtimes drift from TRT-Core: renamed in code but not compiled since the HWID, ACTIVE_MODE and BUILD_ID changes, with no Mode layout and no HWID. Area: firmware. Likelihood 4, impact 3, score 12. Mitigation: Arduino and ESP32 Mode architecture and rebuild (milestone M2). Owner TBD. Mitigating (updated 2026-12: Arduino Base Mode and HWID are implemented in source; no rebuild or hardware re-validation is recorded; ESP32 has no Mode layout, HWID or I2C chaining).
 
 RSK-026. Firmware version and BUILD_ID are fixed (0.1.0 and 000001) in every image, so two different builds cannot be told apart on the board. Area: firmware and configuration management. Likelihood 4, impact 2, score 8. Mitigation: stamp version and BUILD_ID per build before a formal release. Owner TBD. Open.
 
 ### Review log
 
 2026-10-30: initial register created by the TRT project.
-2026-11-26: Version 1.0.0 milestone review after the STM32 hardware validation on the NUCLEO-L073RZ. RSK-002 resolved and Closed; RSK-003 Closed; RSK-001 Mitigating; RSK-018 Accepted. Added RSK-022 (unbounded HWID read), RSK-023 (wrong Mode on mismatch), RSK-024 (CRC absent at the milestone), RSK-025 (Arduino and ESP32 drift) and RSK-026 (no per-build versioning). The USART2 overrun lock-up found during validation was fixed and verified, so it is recorded as a change (CHANGE_DESIGN_REVISION.md) and not as an open risk.
+2026-11-26: Version 1.0.0 milestone review after the STM32 hardware validation on the NUCLEO-L073RZ. RSK-002 resolved and Closed; RSK-003 Closed; RSK-001 Mitigating; RSK-018 Accepted. Added RSK-022 (unbounded HWID read), RSK-023 (wrong Mode on mismatch), RSK-024 (CRC absent at the milestone), RSK-025 (Arduino and ESP32 drift) and RSK-026 (no per-build versioning).
+2026-12-09: status labels of RSK-022 and RSK-025 updated to Mitigating for the bounded HWID read and the Arduino Base Mode (source only); no other risk was re-rated. The USART2 overrun lock-up found during validation was fixed and verified, so it is recorded as a change (CHANGE_DESIGN_REVISION.md) and not as an open risk.
 
 ## Future Placeholders
 

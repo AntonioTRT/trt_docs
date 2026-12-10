@@ -1,5 +1,7 @@
 # Requisitos del sistema TRT
 
+> Estado: Vigente (resumen de alto nivel). Los requisitos formales con identificador, prioridad y estado de validación están en [REQUIREMENTS](../08_Deliverables/REQUIREMENTS.md) (documento canónico). Las partes aún no implementadas (p. ej. USB-C, placas adicionales/encadenamiento completo) son PLANIFICADO.
+
 ## Conectividad
 
 - El sistema deberá permitir la conexión de las placas mediante USB.

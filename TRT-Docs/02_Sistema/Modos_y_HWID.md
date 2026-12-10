@@ -30,13 +30,31 @@ El CLI muestra el HWID como el patrón de las 4 líneas (bit 3 … bit 0): `0010
 | `0111` | `mode_0007_led` | LED direccionable (anillos, tiras) |
 | `1000`–`1011` | — | Reservados para familias futuras |
 | `1100` | `mode_0012_blink` | Parpadeo / prueba (experimental, **nunca** en producción) |
-| `1101` | — | Experimental / personalizado |
+| `1101` | `mode_0013_ledctl` | Experimental: control del LED por comando TRT (solo NUCLEO-L476RG) |
 | `1110` | — | Útil de prueba de fábrica |
 | `1111` | — | Fallo o inválido (todas las líneas en alto) |
 
 En STM32 solo tienen comportamiento real el Modo Base, el analógico (tren de pulsos de 500 Hz en DAC1/PA4) y el de parpadeo (LD2); los demás son marcadores que ejecutan solo el Modo Base.
 
 **Líneas HWID:** en la placa base TRT (STM32G474) son PC0–PC3 del conector B2B, con pull-downs de 10 kΩ ([HWDD](../03_Hardware/HWDD.md)). En la placa base de desarrollo actual, una NUCLEO-L073RZ, son los pines Arduino D3 (bit 0), D4, D5 y D6 (bit 3) con pull-down interno. VCC = 1; GND o abierto = 0.
+
+## Modo experimental 0013: control de LED por comando TRT
+
+Prueba de concepto de un **comando específico de modo**: `TRT-CLI → protocolo → dispatcher de TRT-Core → modo instalado → GPIO del LED`. Solo STM32 NUCLEO-L476RG (LD2 = PA5). Detalle técnico: `TRT-core/docs/modes.md`.
+
+| Comando CLI | Efecto |
+|---|---|
+| `trt board led-on 201` / `led-off 201` | LED encendido / apagado (ACK) |
+| `trt board led-pwm 201 50` | Brillo 0–100 % (ACK; la placa rechaza >100 con NACK `INVALID_ARGUMENT`) |
+| `trt board led-status 201` | Lee el nivel (DATA) |
+| `trt board reset 201` | Borra el estado guardado, LED apagado y reinicia la placa |
+
+- **Flujo:** el CLI envía MODE_COMMAND (`0x0030`; payload: ID de modo 13, operación, argumento). TRT-Core solo lo entrega si el modo instalado registró un manejador; los demás modos responden NACK `UNSUPPORTED_COMMAND`. Con MISMATCH (HWID ≠ `1101`) el comando no se ejecuta (NACK `UNSUPPORTED_COMMAND`).
+- **Persistencia:** el nivel se guarda en los registros de backup del RTC: sobrevive a reinicios por software y al botón NRST; **no** a un corte de alimentación. Por defecto (nada guardado, tras `reset` o `update`) el LED está apagado. `trt board update` solo actúa con MISMATCH y el modo descarta su estado cuando el HWID no es `1101`, así que el modo nuevo siempre arranca con el LED apagado.
+- **Reset:** TRT-Core no tiene comando de reset real; `trt board reset` solo funciona con este modo (resto de placas: se rechaza como antes).
+- **Banco de pruebas:** HWID `1101` = D6, D5 y D3 a 3V3, D4 abierto. Compilar con `trt build stm32 mode_0013_ledctl --board nucleo-l476rg` y `trt flash stm32 --board nucleo-l476rg`.
+- **Procedimiento de prueba (hardware):** (1) `led-on` → LED encendido y ACK; (2) `led-off` → apagado; (3) `led-pwm 201 50` → ACK, `led-status` = 50; `led-pwm 201 101` → rechazo `invalid`; (4) `led-on`, pulsar NRST → el LED vuelve a encenderse (`led-status` = 100); igual con `led-off`; (5) `led-on`, `trt board reset 201` → LED apagado tras reiniciar; (6) `led-on`, cambiar el HWID (MISMATCH) → LED apagado y `led-on` rechazado con `not executed`; `trt board update 201` instala el modo del HWID con el LED apagado; (7) `trt discover`, `trt boards` y `trt listen` siguen funcionando.
+- **Limitaciones conocidas:** no validado todavía en hardware (solo compilación y pruebas del CLI con transporte simulado); el estado se pierde al cortar la alimentación; reflashear no toca los registros de backup (por eso el modo se limpia solo con MISMATCH); `reset` es específico de este modo; `trt board update` en L476RG no está soportado de extremo a extremo (compila para L073RZ).
 
 ## Modo Base (0000)
 
@@ -78,4 +96,4 @@ Cada placa envía `HEARTBEAT` (`0x9001`) una vez por segundo, solo en sentido pl
 
 ## Estado y limitaciones (hito 1.0.0)
 
-Validado en una NUCLEO-L073RZ (COM9): lectura de HWID (comprobada contra los registros por SWD), detección de MISMATCH, `trt board update` de extremo a extremo (~16 s), visualización MATCH/MISMATCH y heartbeat. Pendiente: retorno al Modo Base ante MISMATCH, lectura de HWID con límite de intentos, LED de estado, modos en Arduino y ESP32, CRC16, versión/BUILD_ID por compilación, Board ID. Lista completa: `TRT-core/docs/release-1.0-readiness.md`.
+Validado en una NUCLEO-L073RZ (COM9): lectura de HWID (comprobada contra los registros por SWD), detección de MISMATCH, `trt board update` de extremo a extremo (~16 s), visualización MATCH/MISMATCH y heartbeat. Pendiente (PLANIFICADO): retorno al Modo Base ante MISMATCH, LED de estado, modos adicionales en Arduino y modos en ESP32, CRC16, versión/BUILD_ID por compilación, Board ID. Ya resuelto después del hito: la lectura de HWID en el arranque tiene límite de intentos (STM32) y el HWID se revisa cada 100 ms en marcha (STM32 y Arduino). Lista completa: `TRT-core/docs/release-1.0-readiness.md`.

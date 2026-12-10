@@ -35,6 +35,7 @@ Proyecto STM32CubeIDE `TRT-core/TRT-stm32/am modulation` (CMake). `trt flash stm
 trt list-modes stm32
 trt build stm32 mode_0002_analog
 trt flash stm32
+# NUCLEO-L476RG: añadir --board nucleo-l476rg a build/flash (por defecto nucleo-l073rz)
 trt board update 201      # o, directamente: elige, compila, graba y verifica el modo según el HWID
 ```
 
@@ -43,3 +44,7 @@ trt board update 201      # o, directamente: elige, compila, graba y verifica el
 Cargar un sketch en un Arduino → `trt listen` (debe verse `Board <BOARD_ID>: HEARTBEAT` cada segundo) → `trt discover` → `trt board info <BOARD_ID>`.
 
 `trt listen` valida firmware, carga, transporte y runtime; `trt discover` valida la identidad. Ver `Arquitectura_CLI.md`.
+
+## Comandos de desarrollo
+
+`trt board hwid-pins [--platform stm32|arduino|esp32]` muestra los pines HWID de un perfil de placa. Arduino: `trt build arduino <modo>` y `trt flash arduino uno [modo]`; ESP32: solo `tools/upload.py` (sin modos ni HWID, PLANIFICADO). Ver `TRT-cli/docs/cli-reference.md`.

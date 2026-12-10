@@ -6,6 +6,8 @@ Date: 2026-11-26
 Status: Baseline (Version 1.0.0 milestone)
 Owner: TBD
 
+> Classification: ACTIVE (canonical formal document; baseline of 2026-11-26). Spanish onboarding summary: [SysDD](../02_Sistema/SysDD.md) and [Arquitectura del sistema](../02_Sistema/Arquitectura_Sistema.md). Status labels are the 2026-11-26 baseline. Labels made stale by later work (bounded HWID boot read and runtime HWID monitor, I2C chaining on STM32, Arduino Base Mode) are updated inline as "(updated 2026-12: ...)"; other later work is not reflected. Current implementation status: TRT-core `docs/platform-status.md`, `chaining.md`, `addressing.md`, `modes.md`.
+
 ## Purpose
 
 This document describes the structure of the system, the decisions behind it and the state of each part. Detailed hardware and software design are in HWDD.md and SWDD.md. Chaining decisions are in TRT_CHAINING_SPEC_v0.1.md. The structure is reusable for other projects.
@@ -51,7 +53,7 @@ Repositories: TRT-core (firmware), TRT-cli (host), TRT_HW (hardware, KiCad), trt
 ### Architectural principles
 
 One TRT-Core and one protocol for every platform; platforms differ only by compile-time flags and a thin runtime layer. Status: Implemented.
-The board is autonomous: the main loop never blocks and the board runs with no host. Status: Implemented in design; Not Validated on hardware. Known exception: hwid_read() at boot is unbounded and could hang on a bouncing ID line.
+The board is autonomous: the main loop never blocks and the board runs with no host. Status: Implemented in design; Not Validated on hardware. Former known exception: hwid_read() at boot was unbounded and could hang on a bouncing ID line (updated 2026-12: the STM32 boot read is now bounded at 50 samples and a runtime HWID monitor corrects a late value; no hardware validation of the bounded path is recorded).
 Each firmware image is TRT-Core plus the Base Mode plus exactly one Mode. The Mode installed must match the HWID of the attached daughter board. Status: Implemented on STM32; Validated on 2026-11-26.
 Commands ask for intent and do not drive hardware directly; a state machine keeps behaviour deterministic. Status: Implemented.
 Capabilities are declared by the board; the host does not filter by board. Status: Implemented.
@@ -83,11 +85,11 @@ Mode table (frozen, aligned to TRT_CHAINING_SPEC_v0.1 decision D-09):
 0013: experimental.
 0014: factory test fixture.
 0015: fault or invalid.
-On STM32 only base, analog (500 Hz pulse train on DAC1/PA4) and blink (toggles LD2) have behaviour. Keypad, encoder, display_i2c, display_spi and led are placeholders that run the Base Mode only. Status: Implemented on STM32; base, analog and blink Validated on 2026-11-26. Arduino and ESP32: Planned (they report sketch names and have no mode layout).
+On STM32 only base, analog (500 Hz pulse train on DAC1/PA4) and blink (toggles LD2) have behaviour. Keypad, encoder, display_i2c, display_spi and led are placeholders that run the Base Mode only. Status: Implemented on STM32; base, analog and blink Validated on 2026-11-26. Arduino and ESP32: Planned (they report sketch names and have no mode layout) (updated 2026-12: the Arduino runtime now has the Base Mode (mode_0000_base) in source: Implemented; not re-validated on hardware. ESP32: still Planned).
 
 ### HWID and MATCH or MISMATCH
 
-The firmware reads the HWID from four ID lines at boot and reports it with the HWID query 0x000B. The installed Mode is reported by ACTIVE_MODE 0x000A. The CLI compares the HWID read from hardware with the Mode ID of the installed Mode and shows "HWID 0010 / 0010 MATCH" (read / expected) or "0010 / 0000 MISMATCH". Other states: NO HWID (the firmware cannot report HWID) and NO MODE (the firmware reports no mode_<ID>_* name). Status: Implemented; Validated on STM32 on 2026-11-26.
+The firmware reads the HWID from four ID lines at boot and reports it with the HWID query 0x000B. The installed Mode is reported by ACTIVE_MODE 0x000A. The CLI compares the HWID read from hardware with the Mode ID of the installed Mode and shows "HWID 0010 / 0010 MATCH" (read / expected) or "0010 / 0000 MISMATCH". Other states: NO HWID (the firmware cannot report HWID) and NO MODE (the firmware reports no mode_<ID>_* name). Status: Implemented; Validated on STM32 on 2026-11-26. (updated 2026-12: the boot read is bounded and the HWID is also re-read while the board runs by a monitor (STM32 and Arduino source; a change is accepted after 3 identical samples, about 300 ms); TRT-core hwid-and-firmware-update.md records the STM32 monitor as validated on the NUCLEO; the Arduino one is Implemented in source and not re-validated on hardware)
 Today a mismatched board still runs its wrong Mode. The Base Mode fallback (do not run the Mode on mismatch) is designed; Planned.
 
 ### Protocol version 0.1
@@ -102,10 +104,11 @@ CRC: the field is present and holds 0x0000; it is not computed or validated. The
 
 ### Platforms
 
-Arduino Uno, board address 101: Implemented. Validated at an earlier milestone (2026-09-08), before the shared refactor; now Not Validated. Renamed in code (active_program to active_mode) but not compiled since the HWID, ACTIVE_MODE and BUILD_ID changes; no HWID read and no Mode layout (reports a sketch name, so the CLI shows NO MODE).
-ESP32, board address 301: Implemented. Not Validated; no hardware run recorded. Same rename and the same limits as the Arduino runtime.
+Arduino Uno, board address 101: Implemented. Validated at an earlier milestone (2026-09-08), before the shared refactor; now Not Validated. Renamed in code (active_program to active_mode) but not compiled since the HWID, ACTIVE_MODE and BUILD_ID changes; no HWID read and no Mode layout (reports a sketch name, so the CLI shows NO MODE). (updated 2026-12: the current Uno runtime (Base Mode, bounded HWID read and monitor, I2C chaining slave side) is Implemented in source; not re-validated on hardware, no re-validation is recorded. The "no HWID read / no Mode layout" text above describes the 2026-11-26 baseline)
+ESP32, board address 301: Implemented. Not Validated; no hardware run recorded. Same rename and the same limits as the Arduino runtime. (updated 2026-12: still no Modes, no HWID and no I2C chaining; `trt build` / `trt flash` do not support ESP32)
 STM32 with CubeIDE and Modes, board address 201 (name am-modulation, firmware 0.1.0, BUILD_ID 000001 fixed in every image): Implemented. Validated on 2026-11-26 on a NUCLEO-L073RZ on COM9: all eight Modes build, HWID is read, ACTIVE_MODE, HWID, UPTIME, RUNTIME and heartbeat answer, and the board update workflow reaches MATCH.
 STM32 with PlatformIO (legacy), board address 2: Implemented. Historical; the legacy image (build 000000) on the NUCLEO was replaced by the CubeIDE firmware on 2026-11-26 through a one-time bootstrap.
+STM32 NUCLEO-L476RG (updated 2026-12): supported with the same project and runtime through `--board nucleo-l476rg` profiles in `trt build stm32` / `trt flash stm32`; Implemented; it can act as chain master or slave (TRT-core chaining.md). No hardware validation record in these deliverables.
 Simulator: Implemented. Not Validated in the current environment.
 RP2040: Planned.
 
@@ -118,7 +121,7 @@ Board ID (carrier identifier, expected as ADC-based resistor-divider identificat
 
 ### Chaining architecture (summary)
 
-The USB-attached carrier is the master. Other carriers are slaves. Each link is a point-to-point I2C segment with one master. A slave looks like a self-describing module to its upstream. Frames are routed by BOARD_ID, with path IDs for slave nodes. Status: Planned. Full detail is in TRT_CHAINING_SPEC_v0.1.md.
+The USB-attached carrier is the master. Other carriers are slaves. Each link is a point-to-point I2C segment with one master. A slave looks like a self-describing module to its upstream. Frames are routed by BOARD_ID, with path IDs for slave nodes. Status: Planned (updated 2026-12: roles, I2C segments, address assignment (CHAIN_ASSIGN_ID 0x0020, CHAIN_TOPOLOGY 0x0021) and one-hop forwarding of host commands, BEAT and link diagnostics (event CHAIN_LINK 0x9004; 0x9002 and 0x9003 are reserved, not sent) are Implemented on STM32 (NUCLEO-L073RZ and L476RG; Arduino Uno slave side in source only). Path IDs are superseded by the address model x01 standalone / x02-x09 chained. Multi-hop, CRC16 and firmware update over the chain remain Planned). Full detail is in TRT_CHAINING_SPEC_v0.1.md.
 
 ### Host architecture
 
@@ -129,7 +132,7 @@ Help: `trt` shows a Quick Start, `trt --help` the grouped commands and `trt help
 
 ### Build and deployment
 
-Arduino and ESP32: tools/upload.py builds an isolated PlatformIO project and uploads it. Implemented; ESP32 Not Validated.
+Arduino and ESP32: tools/upload.py builds an isolated PlatformIO project and uploads it. Implemented; ESP32 Not Validated. (updated 2026-12: `trt build arduino` and `trt flash arduino uno` exist; ESP32 has no `trt build` / `trt flash` support)
 STM32 Modes: trt build stm32 <mode> (CMake, ninja and arm-none-eabi-gcc), trt flash stm32 [mode] (STM32CubeProgrammer), trt list-modes stm32. The tools are found inside an STM32CubeIDE install under C:\ST when not on PATH. All eight Modes build at about 62.7 KB of 192 KB flash. Implemented; Validated on 2026-11-26.
 Versioning: firmware version and BUILD_ID are fixed (0.1.0 and 000001) and not stamped per build. Planned.
 Legacy STM32: pio run and trt flash stm32 --platformio. Implemented.
@@ -141,7 +144,7 @@ Decisions 1 to 11 are inherited from the earlier documentation: autonomous board
 Decision 12: SystemService registers all system commands once (October 2026).
 Decision 13: one STM32 project with selectable applications (October 2026).
 Decision 14: daughter boards reuse the carrier 16-pin interface and 4-bit HWID (October 2026).
-Decision 15: chaining by I2C segments with path IDs (October 2026, proposed).
+Decision 15: chaining by I2C segments with path IDs (October 2026, proposed). (updated 2026-12: I2C segments are implemented; path IDs are superseded by the address model, see TRT-core addressing.md)
 Decision 16: Modes replace programs and applications. Each image is TRT-Core plus the Base Mode plus one Mode named mode_<ID>_<name>, with the Mode ID equal to the HWID code and the Mode table aligned 1:1 to the D-09 family codes. Common to STM32, Arduino and ESP32 (2026-11-26).
 Decision 17: frozen terminology. Board address is the communication address (protocol field BOARD_ID); Board ID is the future carrier identifier; HWID is the daughter-board family code; Mode is the firmware behaviour for one family. Board ID is not HWID (2026-11-26).
 Decision 18: HWID is exposed by the query 0x000B and ACTIVE_PROGRAM is renamed ACTIVE_MODE with the same ID and payload; the CLI compares them and shows MATCH or MISMATCH (2026-11-26).
@@ -155,8 +158,8 @@ Portability: Implemented. Determinism: Implemented. Testability: partly, see TES
 ### Known gaps
 
 Closed on 2026-11-26: the STM32 C++ build compiles and heartbeat is observed on hardware.
-Open reservations at the Version 1.0.0 milestone: Base Mode fallback on mismatch not implemented; hwid_read() is unbounded; status LED standard defined but not implemented (and mode_0012_blink drives LD2); Arduino and ESP32 not compiled or validated with the current TRT-Core and without Mode layout or HWID; CRC16 not computed or validated; firmware version and BUILD_ID not stamped per build; update only for STM32 over SWD; Board ID not implemented; TRT-Core simulator tests not run; 5 CLI tests need real hardware.
-Other gaps: no module drivers, no chaining, mating geometry open.
+Open reservations at the Version 1.0.0 milestone: Base Mode fallback on mismatch not implemented; hwid_read() is unbounded (updated 2026-12: bounded at 50 samples on STM32 and five reads on Arduino, plus a runtime monitor; not hardware-validated); status LED standard defined but not implemented (and mode_0012_blink drives LD2); Arduino and ESP32 not compiled or validated with the current TRT-Core and without Mode layout or HWID (updated 2026-12: Arduino Base Mode and HWID are now Implemented in source, not re-validated; ESP32 unchanged); CRC16 not computed or validated; firmware version and BUILD_ID not stamped per build; update only for STM32 over SWD; Board ID not implemented; TRT-Core simulator tests not run; 5 CLI tests need real hardware.
+Other gaps: no module drivers, no chaining, mating geometry open (updated 2026-12: chaining is implemented on STM32 for one hop; multi-hop is not).
 
 ## Future Placeholders
 

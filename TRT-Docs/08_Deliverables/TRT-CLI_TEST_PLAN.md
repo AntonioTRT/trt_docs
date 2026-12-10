@@ -6,6 +6,8 @@ Date: 2026-11-26
 Status: Baseline (Version 1.0.0 milestone)
 Owner: TBD
 
+> Classification: ACTIVE (baseline CLI test plan). Cases for `--board nucleo-l476rg` and chained boards (`trt boards` with `I2C` transport, `trt listen-verbose`) are not covered by case IDs here yet (PLANNED); the features themselves exist in TRT-CLI, and some automated tests exist (tests/test_node_model.py, tests/test_listen_service.py, tests/test_stm32_cli.py), mapping to case IDs TBD.
+
 ## Purpose
 
 This document defines how the TRT-CLI host tool (the `trt` command, Python, Typer and pyserial) is tested: what is tested, at which level, with which tools, and which test cases apply. It refines the host section of TEST_PLAN.md (TC-CLI-001 to TC-CLI-005) into a complete set of cases. Results are recorded in TEST_RESULTS.md and summarised in TEST_REPORT.md.
@@ -24,7 +26,7 @@ In scope:
 Out of scope:
 - Firmware behaviour on the board (see TEST_PLAN.md, TC-PRO and TC-FW cases). The CLI is only tested against a firmware through its observable replies.
 - Hardware tests of the carrier and daughter boards.
-- Chaining (planned; CLI cases for it are listed as placeholders).
+- Chaining (CLI cases for it are listed as placeholders; updated 2026-12: chained-board discovery and `trt listen-verbose` are implemented in TRT-CLI, multi-hop is not).
 
 ## Definitions
 
@@ -159,7 +161,7 @@ TC-CLI-DSC-011 (Must, level D): discovery finds the NUCLEO-L073RZ on COM9 at boa
 
 TC-CLI-BRD-001 (Must, level B): `trt board info <address>` shows identity and firmware information from a mocked INFO reply, including the family field 0x06, the Mode, HWID read / expected and the status.
 TC-CLI-BRD-002 (Must, level B): each query command id, name, type, revision, version, build-id, runtime, mode, hwid, uptime, capabilities and transport returns the right field from the mocked reply and exits with 0.
-TC-CLI-BRD-003 (Must, level B): when the board replies NACK with "unsupported" for a query, the command prints "unsupported" and exits with code 2. This is a tested behaviour for type, runtime, uptime and mode on older firmware, and for hwid on firmware without HWID (Arduino, ESP32).
+TC-CLI-BRD-003 (Must, level B): when the board replies NACK with "unsupported" for a query, the command prints "unsupported" and exits with code 2. This is a tested behaviour for type, runtime, uptime and mode on older firmware, and for hwid on firmware without HWID (Arduino, ESP32) (updated 2026-12: Arduino now answers HWID in source when its pin sample is stable; ESP32 still does not).
 TC-CLI-BRD-004 (Must, level B): a transport failure during a query exits with code 1 and prints the cause.
 TC-CLI-BRD-005 (Must, level B): a board address in decimal (101) and in hexadecimal (0x65) are both accepted and mean the same board; a non-numeric ID gives a usage error. Note that the help text of the gpio, pwm and adc examples shows `board0`, which is not numeric and is a documentation defect to confirm (DEF-004 proposed).
 TC-CLI-BRD-006 (Should, level B): `--port` is honoured, and without it the port is found through the cache or discovery. If neither works, the error says what to do.
@@ -245,8 +247,8 @@ TC-CLI-POR-004 (Could): the suite runs on the lowest and the highest supported P
 
 These cases wait for the chaining implementation.
 
-TC-CLI-CHN-001 (Planned): a topology view shows the master carrier, its slaves and their modules with path IDs.
-TC-CLI-CHN-002 (Planned): a command to a board at path depth 1, 2 and 3 is routed and the reply returns.
+TC-CLI-CHN-001 (Planned): a topology view shows the master carrier, its slaves and their modules with path IDs (updated 2026-12: chained boards are listed with addresses x02-x09, transport I2C and parent instead of path IDs; the view with modules remains Planned).
+TC-CLI-CHN-002 (Planned): a command to a board at path depth 1, 2 and 3 is routed and the reply returns (updated 2026-12: one hop through the master is implemented; multi-hop and path depth are not).
 TC-CLI-CHN-003 (Planned): a hot-plugged slave appears and disappears in the topology view without a restart.
 TC-CLI-CHN-004 (Planned): the new error IDs 0x0010 to 0x0016 are shown as readable messages.
 TC-CLI-CHN-005 (Planned): the module descriptor (32 bytes) is read and shown, including the HWID and family.

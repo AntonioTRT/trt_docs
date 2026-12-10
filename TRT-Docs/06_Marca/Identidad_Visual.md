@@ -1,6 +1,6 @@
 # Identidad visual
 
-> Estado: Pendiente. No hay guía de estilo en los repositorios.
+> Estado: PLANIFICADO (pendiente). No hay guía de estilo en los repositorios.
 
 Por definir: paleta de colores, tipografía y elementos de interfaz. Hasta entonces, la documentación técnica usa Markdown simple sin estilos propios.
 

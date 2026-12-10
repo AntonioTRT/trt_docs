@@ -30,6 +30,8 @@ SYNC | VERSION | FLAGS | BOARD_ID | SEQ_ID | COMMAND | LENGTH | PAYLOAD | CRC16
 | 0x0009 | RUNTIME | Estado del runtime: `0x01` RUNNING (extensión) |
 | 0x000A | ACTIVE_MODE | Modo instalado, `mode_<ID>_<nombre>` (antes ACTIVE_PROGRAM; extensión) |
 | 0x000B | HWID | HWID de la placa hija, 2 bytes (extensión, opcional por plataforma) |
+| 0x0020 | CHAIN_ASSIGN_ID | Maestro → esclavo por el enlace I2C: asigna la dirección encadenada (x02..x09). Rango 0x0020–0x003F reservado para encadenamiento |
+| 0x0021 | CHAIN_TOPOLOGY | PC → placa: rol, transporte, dirección, padre y placas encadenadas (solo lectura; STM32) |
 
 Una placa es "compatible TRT V0.1" si implementa los comandos 0x0001–0x0006. Las extensiones devuelven `NACK` con `UNSUPPORTED_COMMAND` en firmware que no las tiene. Uso de HWID y ACTIVE_MODE: [Modos y HWID](Modos_y_HWID.md).
 
@@ -51,7 +53,9 @@ Toda implementación de TRT-core emite periódicamente un **heartbeat**: una tra
 - **Independiente del transporte:** la misma trama sirve por serie, USB, CAN o TCP.
 - **En el PC:** se ve con `trt listen` o `trt board listen <id>`. Las peticiones normales ignoran las tramas de evento mientras esperan su respuesta.
 
-Los eventos usan su propio rango de IDs (`0x9000` en adelante), separado de comandos (`0x0001`–`0x000B`) y respuestas (`0x8001`–`0x8003`).
+Otros eventos: `0x9004` CHAIN_LINK (diagnóstico del enlace I2C, lo muestra `trt listen-verbose`); `0x9003` MODULE_EVENT (reservado por la especificación; lo envían los modos experimentales 0010 y 0011 de la NUCLEO-L476RG, payload: ID de modo + datos); `0x9002` TOPOLOGY_CHANGED sigue reservado y sin enviarse. Detalle: `TRT-core/docs/command-identifiers.md` y `chaining.md`.
+
+Los eventos usan su propio rango de IDs (`0x9000` en adelante), separado de comandos (`0x0001`–`0x000B`, más el rango de encadenamiento y módulos `0x0020`–`0x003F`; `0x0030` MODE_COMMAND = comando específico de modo, hoy solo `mode_0013_ledctl`) y respuestas (`0x8001`–`0x8003`).
 
 ## Respuestas y errores
 

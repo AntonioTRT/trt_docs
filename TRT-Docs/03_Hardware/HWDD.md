@@ -1,6 +1,6 @@
 # TRT_HW: diseño de hardware
 
-> Estado: Vigente. Fuente: `TRT_HW/README.md` y `TRT_HW/hardware/carrier-board/README.md` (especificación detallada, pinout completo y guía de layout).
+> Estado: Vigente. Resumen de onboarding; el diseño formal es [HWDD](../08_Deliverables/HWDD.md) (documento canónico, incluye lo PLANIFICADO). Fuente: `TRT_HW/README.md` y `TRT_HW/hardware/carrier-board/README.md` (especificación detallada, pinout completo y guía de layout).
 
 ## Qué es
 

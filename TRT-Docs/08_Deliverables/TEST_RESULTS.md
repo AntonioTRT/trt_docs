@@ -6,6 +6,8 @@ Date: 2026-11-26
 Status: Living log. Add an entry per test run; never delete entries.
 Owner: TBD
 
+> Classification: ACTIVE (historical record kept for traceability; entries are never deleted).
+
 ## Purpose
 
 This document records the results of executed tests, one entry per run, with the build, the board and the evidence. It is a reusable template. The formal summary for a release is TEST_REPORT.md.

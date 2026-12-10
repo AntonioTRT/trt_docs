@@ -1,6 +1,6 @@
 # Arquitectura de módulos de hardware
 
-> Estado: Parcial. Solo existe la placa base; las placas hijas aún no están en el repositorio.
+> Estado: Parcial (placa base vigente; placas hijas PLANIFICADO). Solo existe la placa base; las placas hijas aún no están en el repositorio.
 
 ## Modelo
 
