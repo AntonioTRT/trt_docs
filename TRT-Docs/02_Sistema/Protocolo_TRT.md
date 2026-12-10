@@ -53,9 +53,9 @@ Toda implementación de TRT-core emite periódicamente un **heartbeat**: una tra
 - **Independiente del transporte:** la misma trama sirve por serie, USB, CAN o TCP.
 - **En el PC:** se ve con `trt listen` o `trt board listen <id>`. Las peticiones normales ignoran las tramas de evento mientras esperan su respuesta.
 
-Otros eventos: `0x9004` CHAIN_LINK (diagnóstico del enlace I2C, lo muestra `trt listen-verbose`); `0x9002` TOPOLOGY_CHANGED y `0x9003` MODULE_EVENT están reservados (PLANIFICADO, aún no se envían). Detalle: `TRT-core/docs/command-identifiers.md` y `chaining.md`.
+Otros eventos: `0x9004` CHAIN_LINK (diagnóstico del enlace I2C, lo muestra `trt listen-verbose`); `0x9003` MODULE_EVENT (reservado por la especificación; lo envían los modos experimentales 0010 y 0011 de la NUCLEO-L476RG, payload: ID de modo + datos); `0x9002` TOPOLOGY_CHANGED sigue reservado y sin enviarse. Detalle: `TRT-core/docs/command-identifiers.md` y `chaining.md`.
 
-Los eventos usan su propio rango de IDs (`0x9000` en adelante), separado de comandos (`0x0001`–`0x000B`, más el rango de encadenamiento `0x0020`–`0x003F`) y respuestas (`0x8001`–`0x8003`).
+Los eventos usan su propio rango de IDs (`0x9000` en adelante), separado de comandos (`0x0001`–`0x000B`, más el rango de encadenamiento y módulos `0x0020`–`0x003F`; `0x0030` MODE_COMMAND = comando específico de modo, hoy solo `mode_0013_ledctl`) y respuestas (`0x8001`–`0x8003`).
 
 ## Respuestas y errores
 
