@@ -80,9 +80,10 @@ Mode table (frozen, aligned to TRT_CHAINING_SPEC_v0.1 decision D-09):
 0005 mode_0005_display_i2c (OLED).
 0006 mode_0006_display_spi (TFT).
 0007 mode_0007_led (addressable LED).
-0008 to 0011: reserved.
+0008 mode_0008_analog_read: reads A0 (STM32; reserved family in D-09, updated 2026-12).
+0009 to 0011: reserved families, used today by experimental NUCLEO-L476RG modes (mode_0009_neopixel, mode_0010_digitalread, mode_0011_pwmgen). The signal generator is mode_0016_siggen: an ID outside the HWID range, built and flashed by name only.
 0012 mode_0012_blink: blink and test, experimental range, never in production.
-0013: experimental.
+0013 mode_0013_ledctl: experimental LED control (NUCLEO-L476RG).
 0014: factory test fixture.
 0015: fault or invalid.
 On STM32 only base, analog (500 Hz pulse train on DAC1/PA4) and blink (toggles LD2) have behaviour. Keypad, encoder, display_i2c, display_spi and led are placeholders that run the Base Mode only. Status: Implemented on STM32; base, analog and blink Validated on 2026-11-26. Arduino and ESP32: Planned (they report sketch names and have no mode layout) (updated 2026-12: the Arduino runtime now has the Base Mode (mode_0000_base) in source: Implemented; not re-validated on hardware. ESP32: still Planned).
